@@ -8,7 +8,7 @@
 
 ## SmartSDR API
 
--   [SmartSDR Terminology](SmartSDR Terminology "wikilink")
+-   [SmartSDR Terminology](SmartSDR-Terminology "wikilink")
 -   [SmartSDR Ethernet API](SmartSDR_Ethernet_API "wikilink")
     -   [SmartSDR TCP/IP API](SmartSDR_TCPIP_API "wikilink")
     -   [Metering protocol](Metering_protocol "wikilink")
