@@ -13,7 +13,7 @@ Example:
 
 See [Boolean State](Boolean_State "wikilink") for different text
 representations for a state
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -41,7 +41,7 @@ Example:
 
 See [Boolean State](Boolean_State "wikilink") for different text
 representations for a state
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -68,7 +68,7 @@ Example:
 
     C19|cw break_in_delay 10
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -98,7 +98,7 @@ Example:
 
 See [Boolean State](Boolean_State "wikilink") for different text
 representations for a state
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -127,7 +127,7 @@ Example:
 
 See [Boolean State](Boolean_State "wikilink") for different text
 representations for a state
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -153,7 +153,7 @@ Example:
 
     C21|cw mode 1
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -175,7 +175,7 @@ Example:
 
     C21|cw pitch 600
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -201,7 +201,7 @@ Example:
 
 See [Boolean State](Boolean_State "wikilink") for different text
 representations for a state
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -231,7 +231,7 @@ Example:
 
 See [Boolean State](Boolean_State "wikilink") for different text
 representations for a state
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -263,7 +263,7 @@ Example:
 
     C19|cw tone 600 -2.0 0 0 8
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -293,7 +293,7 @@ Example:
 
     C19|cw weight 50
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -321,7 +321,7 @@ Example:
 
     C19|cw wpm 25
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |

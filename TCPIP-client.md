@@ -16,7 +16,7 @@ Example:
 
     C44|client bind 72E8C7F3-5766-4ADF-9286-EBF2F525C77
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message        | Debug Output / Meaning                                                         |
@@ -46,7 +46,7 @@ currently connected to the radio. If a handle is specified, only the
 client with that handle is disconnected. When specifying a handle,
 either a GUI or non-GUI client may be disconnected.
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning |
@@ -75,7 +75,7 @@ Example:
 
     C42|client gui
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message          | Debug Output / Meaning                                                                          |
@@ -109,7 +109,7 @@ Example:
 
     C44|client nickname Shack6000
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning |
@@ -135,7 +135,7 @@ Example:
 
     C42|client program MyProgram
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning                  |
@@ -171,7 +171,7 @@ Example:
 
     C44|client start_persistence 1
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning |
@@ -198,7 +198,7 @@ Example:
 
     C44|client station Rlyeh
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning |
@@ -227,7 +227,7 @@ Example:
 Note: this port must be *free*, meaning not in use by any other running
 application.
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning                 |

@@ -40,7 +40,7 @@ Example:
 
     C21|interlock timeout=20000
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -75,7 +75,7 @@ Example:
 
     C21|interlock acc_txreq_enable=T
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -102,7 +102,7 @@ Example:
 
     C21|interlock rca_txreq_polarity=F
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -125,7 +125,7 @@ Example:
 
     C21|interlock tx1_enabled=F
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -148,7 +148,7 @@ Example:
 
     C21|interlock tx1_delay=1000
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -169,7 +169,7 @@ Example:
 
     C21|interlock acc_tx_enabled=F
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -190,7 +190,7 @@ Example:
 
     C21|interlock acc_tx_delay=1000
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -209,13 +209,13 @@ general sequence for Ethernet interlocks are as follows:
 
 1.  Device connects to radio as a client
 2.  Device creates an interlock for itself using [interlock
-    create](TCPIP_interlock#INTERLOCK_create "wikilink")
+    create](TCPIP-interlock#INTERLOCK_create "wikilink")
 3.  Amplifier interlocks immediately become not ready, Antenna
     interlocks start as ready
 4.  Device waits for a PTT_REQUESTED state to be emitted from interlock
 5.  Device becomes ready internally
 6.  Device sends a [interlock
-    ready](TCPIP_interlock#INTERLOCK_ready "wikilink") command to the
+    ready](TCPIP-interlock#INTERLOCK_ready "wikilink") command to the
     radio
 
 Example interaction between client and radio:
@@ -266,7 +266,7 @@ create command:
 | AMP       | External power amplifier - interlock assumes a return to not_ready state after each PTT |
 | ANT       | External antenna controller - interlock state always controlled by external device      |
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message        | Debug Output / Meaning                                                     |
@@ -291,7 +291,7 @@ the timeout period of the interlock (generally 500ms) will result in an
 error message indicating that the external device is preventing transmit
 from occurring. The error message will be displayed in SmartSDR to the
 user as a balloon message or sent to other clients using the [Message
-Format](SmartSDR_TCPIP_API#Message_Format "wikilink") in the TCP/IP
+Format](SmartSDR-TCPIP-API#Message_Format "wikilink") in the TCP/IP
 command stream.
 
     C[D]<seq_number>|interlock ready <interlock_id>
@@ -302,7 +302,7 @@ Example:
 
     C24|interlock ready 000000F4
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -332,7 +332,7 @@ Example:
 
     C25|interlock disable 000000F4
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -361,7 +361,7 @@ Example:
 
     C29|interlock enable 000000F4
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -392,7 +392,7 @@ Example:
 
     C30|interlock remove 000000F4
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |

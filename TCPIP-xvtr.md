@@ -8,7 +8,7 @@ Example:
 
     C19|xvtr create
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning                                              |
@@ -33,7 +33,7 @@ Example:
 
     C19|xvtr remove 00000001
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -74,7 +74,7 @@ Table of parameters that can be set:
 
 See [Boolean State](Boolean_State "wikilink") for different text
 representations for a state
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |

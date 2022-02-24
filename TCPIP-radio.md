@@ -11,7 +11,7 @@ Example:
 
     C21|radio name 6M
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message    | Debug Output / Meaning                            |
@@ -38,7 +38,7 @@ Example:
 
     C21|radio callsign K5FRS
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message    | Debug Output / Meaning         |
@@ -69,7 +69,7 @@ Example:
 
     C21|radio filter_sharpness voice level=2
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning                   |
@@ -126,7 +126,7 @@ Example:
 
     C21|radio filter_sharpness voice level=2
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning                   |
@@ -152,7 +152,7 @@ Example:
 
     C21|radio static_net_params ip=000.000.00.00
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -177,7 +177,7 @@ Example:
 
     C21|radio uptime
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message             | Debug Output / Meaning         |
@@ -202,7 +202,7 @@ Example:
 
     C21|radio gps always
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message    | Debug Output / Meaning |
@@ -226,7 +226,7 @@ Example:
 
     C21|radio fan mid
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message    | Debug Output / Meaning |
@@ -251,7 +251,7 @@ Example:
 
     C21|radio backlight 50
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message    | Debug Output / Meaning |

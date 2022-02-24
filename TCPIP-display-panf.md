@@ -17,7 +17,7 @@ Example:
 
     C21|display pan c 10.0 1 800 400
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message                                    | Debug Output / Meaning                                             |
@@ -54,7 +54,7 @@ Example:
 
     C19|display panf r 0x40000000
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning                                 |
@@ -84,7 +84,7 @@ Example:
 
     C21|display panf rfgain_info 0x40000000
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message                             | Debug Output / Meaning                                          |
@@ -148,7 +148,7 @@ Example:
 | n1mm_port            | set the port of the n1mm \<0-65535\>                                                                                                                                                    |
 | n1mm_radio           | set the radio of the n1mm \<0-255\>                                                                                                                                                     |
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning                                                                   |

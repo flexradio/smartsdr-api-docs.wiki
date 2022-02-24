@@ -7,7 +7,7 @@ Example:
 
     C1|version
 
-See [Response Format](SmartSDR_TCPIP_API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
 Responses are a series of name-value pairs separated by a number sign
