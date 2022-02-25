@@ -10,7 +10,7 @@ The SmartSDR TCP/IP API performs the following functions:
 
 The command API is accessed using a TCP/IP socket connection to port
 4992 of the radio. To locate radios on the local network, use the
-[discovery protocol](#Discovery-Protocol "wikilink")
+[discovery protocol](Discovery-Protocol "wikilink")
 
 ## SmartSDR TCP/IP Command Protocol
 
