@@ -2,9 +2,9 @@
 
 The PowerGenius TCP/IP API performs the following functions:
 
-1.  Issuing [commands](#Command_Format "wikilink") to the amplifier
+1.  Issuing [commands](#Command-Format "wikilink") to the amplifier
 2.  Querying the amplifier for status
-3.  Receiving streaming [status information](#Status_Format "wikilink")
+3.  Receiving streaming [status information](#Status-Format "wikilink")
     from the amplifier
 4.  Locating amplifiers via the discovery protocol
 
