@@ -12,4 +12,4 @@ daVinci to client computers.
 
     SmartSDR> stream_stat
 
-[<file:Stream> stat.png](file:Stream_stat.png "wikilink")
+[<file:Stream> stat.png](file:Stream-stat.png "wikilink")
