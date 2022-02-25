@@ -40,14 +40,3 @@
 ## SmartSDR Alpha/Beta Testing
 
 -   [Alpha Testing](Alpha-Testing "wikilink")
-
-## Getting Started Editing the Wiki
-
--   \[//www.mediawiki.org/wiki/Manual:FAQ MediaWiki FAQ\]
--   [MediaWiki release mailing
-    list](https://lists.wikimedia.org/mailman/listinfo/mediawiki-announce)
-
-### Help
-
-Consult the \[//meta.wikimedia.org/wiki/Help:Contents User's Guide\] for
-information on using the wiki software.
