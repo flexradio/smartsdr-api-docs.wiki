@@ -11,7 +11,7 @@ Example:
 
     C19|filt A 100 2800
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |

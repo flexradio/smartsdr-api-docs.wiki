@@ -28,7 +28,7 @@ Example:
 
     C179|spot add rx_freq=14.178 callsign=KE5DTO mode=USB color=#FF0000FF source=N1MM spotter_callsign=N5AC timestamp=1533196800 lifetime_seconds=3600 priority=4 comment=thanks
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message      | Debug Output / Meaning         |
@@ -77,7 +77,7 @@ Example:
 
     C180|spot set 37 rx_freq=14.185
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -104,7 +104,7 @@ Example:
 
     C181|spot remove 37
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -132,7 +132,7 @@ Example:
 
     C182|spot trigger 37
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |

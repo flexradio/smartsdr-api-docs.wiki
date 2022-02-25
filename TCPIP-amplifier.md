@@ -24,7 +24,7 @@ If an amplifier has already been created by a specific client connection
 and this command is re-issued - it will overwrite the previous amplifier
 settings.
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning |
@@ -52,7 +52,7 @@ Example:
 
     C44|amplifier set 0xA0F8467 operate=1
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning                       |
@@ -70,4 +70,4 @@ Response Example:
 ### Amplifier subscriptions
 
 To subscribe to amplifier notifications (status messages) see [Subscribe
-Amplifier](TCPIP-sub#SUB_AMPLIFIER "wikilink")
+Amplifier](TCPIP-sub#SUB-AMPLIFIER "wikilink")

@@ -11,7 +11,7 @@ Example:
 
     C19|cwx send "CQ TEST" 42  (*spaces shown in message here would be replaced by 0x7f)
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | starting radio index for message, block |
@@ -35,7 +35,7 @@ Example:
 
     C19|cwx clear
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | starting radio index for message, block |
@@ -61,7 +61,7 @@ Example:
 
     C19|cwx erase 3 170
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | erased start index, erased stop index (inclusive) |
@@ -89,7 +89,7 @@ Example:
 
     C19|cw wpm 25
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -116,7 +116,7 @@ Example:
 
     C19|cwx erase 3 170
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | erased start index, erased stop index (inclusive) |
@@ -145,7 +145,7 @@ Example:
 
     C19|cwx insert 170 "CQ " 43  (*spaces shown in the message here would be replaced by 0x7f)
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | starting radio index for inserted message, block |
@@ -171,7 +171,7 @@ Example:
 
     C19|cwx save 1 "The quick brown fox jumps over a lazy dog"
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | erased start index, erased stop index (inclusive) |
@@ -199,7 +199,7 @@ Example:
 
     C19|cwx send 1 [20,40]
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | erased start index, erased stop index (inclusive) |
@@ -224,7 +224,7 @@ Example:
 
     C19|cwx qsk_enabled 1
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | erased start index, erased stop index (inclusive) |

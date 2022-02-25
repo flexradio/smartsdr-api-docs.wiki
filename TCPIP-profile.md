@@ -11,7 +11,7 @@ Example:
 
     C22|profile mic load "Default ProSet HC6"
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -39,7 +39,7 @@ Example:
 
     C23|profile mic save "Custom ProSet HC6"
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |
@@ -67,7 +67,7 @@ Example:
 
     C24|profile mic delete "Custom ProSet HC6"
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |

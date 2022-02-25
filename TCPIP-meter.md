@@ -25,7 +25,7 @@ the create command:
 | AMP       | External power amplifier        |
 | WAVEFORM  | Waveform using the Waveform API |
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message                     | Debug Output / Meaning                                                                                                                                                                    |
@@ -48,7 +48,7 @@ Once a meter has been created the radio will accept meter packets on the
 standard VITA49 Port 4991.
 
 Using the [Metering
-protocol#Meter_Extension_Packet](Metering-protocol#Meter_Extension_Packet "wikilink")
+protocol#Meter_Extension_Packet](Metering-protocol#Meter_Extension-Packet "wikilink")
 format you can create UDP VITA49 packets to provide streaming meter
 values for the meters you have created.
 

@@ -14,7 +14,7 @@ from can be found in the [sub command page](TCPIP-sub "wikilink")
 noting that the command unsub should replace the sub command seen on
 that page.
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning         |

@@ -16,7 +16,7 @@ Example:
 
     C44|client bind 72E8C7F3-5766-4ADF-9286-EBF2F525C77
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message        | Debug Output / Meaning                                                         |
@@ -46,7 +46,7 @@ currently connected to the radio. If a handle is specified, only the
 client with that handle is disconnected. When specifying a handle,
 either a GUI or non-GUI client may be disconnected.
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning |
@@ -75,7 +75,7 @@ Example:
 
     C42|client gui
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message          | Debug Output / Meaning                                                                          |

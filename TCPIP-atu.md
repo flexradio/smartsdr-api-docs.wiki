@@ -13,7 +13,7 @@ must be READY. READY indicates that the radio can transmit on the
 selected frequency. \<pre\> C\[D\]\<seq_number\>\|atu start \</pre\>
 Example: \<pre\>C14\|atu start\</pre\>
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning  |
@@ -32,7 +32,7 @@ tuner is removed from the path between the transmitter and the selected
 antenna. \<pre\> C\[D\]\<seq_number\>\|atu bypass \</pre\> Example:
 \<pre\>C14\|atu bypass\</pre\>
 
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message | Debug Output / Meaning |
