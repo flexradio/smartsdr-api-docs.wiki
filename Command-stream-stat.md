@@ -12,4 +12,8 @@ daVinci to client computers.
 
     SmartSDR> stream_stat
 
-[<file:Stream stat.png>](file:Stream-stat.png "wikilink")
+<figure>
+<img src="Stream-stat.png" title="Stream Stats"
+width="850" alt="Stream-stat.png" />
+<figcaption aria-hidden="true">Stream Stats</figcaption>
+</figure>
