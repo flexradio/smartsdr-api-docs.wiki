@@ -2,15 +2,15 @@
 
 The SmartSDR TCP/IP API performs the following functions:
 
-1.  Issuing [commands](#Command_Format "wikilink") to the radio
+1.  Issuing [commands](#Command-Format "wikilink") to the radio
 2.  Querying the radio for status
-3.  Receiving streaming [status information](#Status_Format "wikilink")
+3.  Receiving streaming [status information](#Status-Format "wikilink")
     from the radio
 4.  Locating radios via the discovery protocol
 
 The command API is accessed using a TCP/IP socket connection to port
 4992 of the radio. To locate radios on the local network, use the
-[discovery protocol](#Discovery_Protocol "wikilink")
+[discovery protocol](#Discovery-Protocol "wikilink")
 
 ## SmartSDR TCP/IP Command Protocol
 
@@ -44,7 +44,7 @@ The handle provided by the radio is a 32-bit hexadecimal number that
 uniquely identifies this client connection. It will subsequently be sent
 to the the client, along with handles of other clients, to denote which
 clients executed actions that triggered [status
-responses](#Status_Format "wikilink"). Handle Information (from radio to
+responses](#Status-Format "wikilink"). Handle Information (from radio to
 client):
 
     H<handle>
@@ -95,7 +95,7 @@ computer to extract information since the debug output could change at
 any time.
 
 A list of responses can be found on the
-[known_responses](Known_API_Responses "wikilink") page.
+[known_responses](Known-API-Responses "wikilink") page.
 
 ### Status Format
 
@@ -132,7 +132,7 @@ If command A is executed before command B, all status reported by
 command A will be sent before the first status reported by command B.
 
 A detailed list of messages can be found in [SmartSDR
-Messages](SmartSDR_Messages "wikilink")
+Messages](SmartSDR-Messages "wikilink")
 
 ## SmartSDR TCP/IP Commands
 
