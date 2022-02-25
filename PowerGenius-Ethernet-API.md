@@ -95,7 +95,7 @@ computer to extract information since the debug output could change at
 any time.
 
 A list of responses can be found on the
-[known_responses](Known-API-Responses "wikilink") page.
+[known responses](Known-API-Responses "wikilink") page.
 
 ### Status Format
 
