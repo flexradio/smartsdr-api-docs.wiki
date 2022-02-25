@@ -1,4 +1,4 @@
-### FILE_UPLOAD
+### FILE UPLOAD
 
 Used to upload files to the radio
 
@@ -23,7 +23,7 @@ Response Example:
 
     R19|0|
 
-### FILE_DOWNLOAD
+### FILE DOWNLOAD
 
 Used to download files from the radio
 
