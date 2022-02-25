@@ -44,7 +44,7 @@ The handle provided by the radio is a 32-bit hexadecimal number that
 uniquely identifies this client connection. It will subsequently be sent
 to the the client, along with handles of other clients, to denote which
 clients executed actions that triggered [status
-responses](#Status_Format "wikilink"). Handle Information (from radio to
+responses](#Status-Format "wikilink"). Handle Information (from radio to
 client):
 
     H<handle>
@@ -95,7 +95,7 @@ computer to extract information since the debug output could change at
 any time.
 
 A list of responses can be found on the
-[known_responses](Known_API_Responses "wikilink") page.
+[known_responses](Known-API-Responses "wikilink") page.
 
 ### Status Format
 
