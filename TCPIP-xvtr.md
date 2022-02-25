@@ -72,7 +72,7 @@ Table of parameters that can be set:
 | rx_only        | sets whether TX is allowed on this xvtr (state \[see below\])                                        |
 | two_meter_int  | use internal 2m (state \[see below\])                                                                |
 
-See [Boolean State](Boolean_State "wikilink") for different text
+See [Boolean State](Boolean-State "wikilink") for different text
 representations for a state
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio

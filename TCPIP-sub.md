@@ -13,7 +13,7 @@ following response will be generated:
 
 Responses
 
-To unsubscribe from an object, use the [unsub](TCPIP_unsub "wikilink")
+To unsubscribe from an object, use the [unsub](TCPIP-unsub "wikilink")
 command. This will revert the previous subscription command and
 discontinue status messages about the object.
 
@@ -260,7 +260,7 @@ Response Example:
 ### SUB METER
 
 Subscribe to a specific meter. The list of meters must be obtained first
-by selecting the [Meter List](Metering_protocol "wikilink") command and
+by selecting the [Meter List](Metering-protocol "wikilink") command and
 obtaining a list of meters.
 
     C[D]<seq_number>|sub meter <meter_id>

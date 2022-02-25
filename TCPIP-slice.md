@@ -1,7 +1,7 @@
 ### CREATE
 
 Create a slice receiver. *See [SmartSDR Supported
-Modes](SmartSDR_Supported_Modes "wikilink") for a complete list of
+Modes](SmartSDR-Supported-Modes "wikilink") for a complete list of
 supported modes*
 
     C[D]<seq_number>|slice create [freq=<MHz>][pan=<streamID>][ant=<antenna_port>][mode=<mode>][clone_slice=<source_slice>]

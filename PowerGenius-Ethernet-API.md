@@ -113,7 +113,7 @@ asynchronous and can be sent to the client at any time. Status Format
 
 The period character is used as a decimal separator independent of
 locale. A detailed list of status responses can be found in [SmartSDR
-Status Responses](SmartSDR_Status_Responses "wikilink")
+Status Responses](SmartSDR-Status-Responses "wikilink")
 
 ### Message Format
 

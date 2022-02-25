@@ -130,7 +130,7 @@ Example:
 | min_dbm     | change the minimum (y-pixel-min) of the display in dBm (-150.0, for example)                                                                                                            |
 | max_dbm     | change the maximum (y-pixel-max) of the display in dBm (0.0, for example)                                                                                                               |
 | port        | change the target port number for the data[^1]                                                                                                                                          |
-| ant         | change the antenna for this display. The valid list of antennas can be retrieved with the [TCP/IP antenna list](TCPIP_antenna_list "wikilink") command                                 |
+| ant         | change the antenna for this display. The valid list of antennas can be retrieved with the [TCP/IP antenna list](TCPIP-antenna-list "wikilink") command                                 |
 | rfgain      | change the rfgain for the SCU. The valid range for this command must be found using the rfgain_info command.[^2]                                                                        |
 | average     | change the level of averaging displayed \<0-100\>                                                                                                                                       |
 | band        | set which band is being used for the panafall. If specifying a regular HF band, command takes the form of band=<num> . If specifying a XVTR band, command takes the form of band=x<num> |

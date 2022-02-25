@@ -1,7 +1,7 @@
 ## SmartSDR for Windows (SmartSDR-Win) Troubleshooting Guide
 
 Back to the [SmartSDR Client Documentation
-Page](SmartSDR_Client_Documentation "wikilink")
+Page](SmartSDR-Client-Documentation "wikilink")
 
 ## Getting Technical Support from FlexRadio Systems
 

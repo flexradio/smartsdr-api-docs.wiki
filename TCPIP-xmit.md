@@ -10,11 +10,11 @@ Example:
 
     C19|xmit 1
 
-See [Boolean State](Boolean_State "wikilink") for different text
+See [Boolean State](Boolean-State "wikilink") for different text
 representations for a state
 The **xmit 1** and **xmit 0** commands initiate transitions in the
 **Interlock State Machine**, the state transition diagram for which is
-[**here**](Interlock_State_Transition_Diagram "wikilink").
+[**here**](Interlock-State-Transition-Diagram "wikilink").
 
 Each transition of the Interlock State Machine generates a status
 message reporting the name of the current state, e.g.

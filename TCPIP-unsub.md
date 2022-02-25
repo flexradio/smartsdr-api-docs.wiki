@@ -10,7 +10,7 @@ of the unsubscribe command is:
     <object_id|all>  = the specific number or identifier of the object to be unsubscribed from or the word "all" to unsubscribe to all
 
 The complete list of objects that can be subscribed to / unsubscribed
-from can be found in the [sub command page](TCPIP_sub "wikilink")
+from can be found in the [sub command page](TCPIP-sub "wikilink")
 noting that the command unsub should replace the sub command seen on
 that page.
 

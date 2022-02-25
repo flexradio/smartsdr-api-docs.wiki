@@ -23,5 +23,5 @@ Response Example:
 
 With the TCP Channel Keep-alive mechanism enabled, the radio expects to
 receive a ping command from the client once per second. If 15 seconds
-elapse without a [ping command](TCPIP_ping "wikilink"), the client will
+elapse without a [ping command](TCPIP-ping "wikilink"), the client will
 be disconnected and the socket will be closed.

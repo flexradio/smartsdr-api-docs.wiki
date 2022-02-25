@@ -11,7 +11,7 @@ Example:
 
     C19|cw auto_space on
 
-See [Boolean State](Boolean_State "wikilink") for different text
+See [Boolean State](Boolean-State "wikilink") for different text
 representations for a state
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
@@ -39,7 +39,7 @@ Example:
 
     C19|cw break_in on
 
-See [Boolean State](Boolean_State "wikilink") for different text
+See [Boolean State](Boolean-State "wikilink") for different text
 representations for a state
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
@@ -96,7 +96,7 @@ Example:
 
     C19|cw cwl_enable on
 
-See [Boolean State](Boolean_State "wikilink") for different text
+See [Boolean State](Boolean-State "wikilink") for different text
 representations for a state
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
@@ -125,7 +125,7 @@ Example:
 
     C19|cw iambic on
 
-See [Boolean State](Boolean_State "wikilink") for different text
+See [Boolean State](Boolean-State "wikilink") for different text
 representations for a state
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
@@ -199,7 +199,7 @@ Example:
 
     C19|cw sidetone on
 
-See [Boolean State](Boolean_State "wikilink") for different text
+See [Boolean State](Boolean-State "wikilink") for different text
 representations for a state
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
@@ -229,7 +229,7 @@ Example:
 
     C19|cw swap on
 
-See [Boolean State](Boolean_State "wikilink") for different text
+See [Boolean State](Boolean-State "wikilink") for different text
 representations for a state
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio

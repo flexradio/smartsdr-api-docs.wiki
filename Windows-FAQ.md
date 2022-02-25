@@ -1,7 +1,7 @@
 ## SmartSDR for Windows (SmartSDR-Win) FAQ
 
 Back to the [SmartSDR Client Documentation
-Page](SmartSDR_Client_Documentation "wikilink")
+Page](SmartSDR-Client-Documentation "wikilink")
 
 ## General FAQs
 

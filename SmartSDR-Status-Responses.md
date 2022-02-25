@@ -102,7 +102,7 @@ is the format for a interlock update:
 | STUCK_INPUT     | An input is stuck in the "on" position and the transmitter has been disabled                                         |
 
 See the [Interlock State Transition
-Diagram](Interlock_State_Transition_Diagram "wikilink") for details on
+Diagram](Interlock-State-Transition-Diagram "wikilink") for details on
 state transitions
 
 | PTT Source | Meaning                                                         |

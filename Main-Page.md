@@ -1,27 +1,27 @@
 ## FLEX-6000 Hardware
 
--   [RF Signal Flow Diagrams](RF_Signal_Flow_Diagrams "wikilink")
+-   [RF Signal Flow Diagrams](RF-Signal-Flow-Diagrams "wikilink")
 -   [Reference Selection State
-    Diagram](Reference_Selection_State_Diagram "wikilink")
+    Diagram](Reference-Selection-State-Diagram "wikilink")
 -   [Front Panel LED
-    Indications](Front_Panel_LED_Indications "wikilink")
+    Indications](Front-Panel-LED-Indications "wikilink")
 
 ## SmartSDR API
 
--   [SmartSDR Terminology](SmartSDR_Terminology "wikilink")
--   [SmartSDR Ethernet API](SmartSDR_Ethernet_API "wikilink")
-    -   [SmartSDR TCP/IP API](SmartSDR_TCPIP_API "wikilink")
-    -   [Metering protocol](Metering_protocol "wikilink")
-    -   [Discovery protocol](Discovery_protocol "wikilink")
--   [SmartSDR Command Line API](SmartSDR_Command_Line_API "wikilink")
--   [SmartSDR GUI Behaviors](SmartSDR_GUI_Behaviors "wikilink")
--   [SmartSDR FlexLib .NET API](SmartSDR_FlexLib_.NET_API "wikilink")
+-   [SmartSDR Terminology](SmartSDR-Terminology "wikilink")
+-   [SmartSDR Ethernet API](SmartSDR-Ethernet-API "wikilink")
+    -   [SmartSDR TCP/IP API](SmartSDR-TCPIP-API "wikilink")
+    -   [Metering protocol](Metering-protocol "wikilink")
+    -   [Discovery protocol](Discovery-protocol "wikilink")
+-   [SmartSDR Command Line API](SmartSDR-Command-Line-API "wikilink")
+-   [SmartSDR GUI Behaviors](SmartSDR-GUI-Behaviors "wikilink")
+-   [SmartSDR FlexLib .NET API](SmartSDR-FlexLib-.NET-API "wikilink")
 -   [Programming the API: a Primer by
     G3WGV](https://www.dropbox.com/s/0xv90d2gq4n5x58/A%20Flex%206000%20API%20Primer%20V1-002.pdf?dl=1)
 
 ## PowerGenius API
 
--   [PowerGenius Ethernet API](PowerGenius_Ethernet_API "wikilink")
+-   [PowerGenius Ethernet API](PowerGenius-Ethernet-API "wikilink")
 
 ## FLEX-6000 Signature Series Documentation
 
@@ -39,7 +39,7 @@
 
 ## SmartSDR Alpha/Beta Testing
 
--   [Alpha Testing](Alpha_Testing "wikilink")
+-   [Alpha Testing](Alpha-Testing "wikilink")
 
 ## Getting Started Editing the Wiki
 

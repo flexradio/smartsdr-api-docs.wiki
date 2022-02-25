@@ -113,7 +113,7 @@ asynchronous and can be sent to the client at any time. Status Format
 
 The period character is used as a decimal separator independent of
 locale. A detailed list of status responses can be found in [SmartSDR
-Status Responses](SmartSDR_Status_Responses "wikilink")
+Status Responses](SmartSDR-Status-Responses "wikilink")
 
 ### Message Format
 
@@ -136,80 +136,80 @@ Messages](SmartSDR_Messages "wikilink")
 
 ## SmartSDR TCP/IP Commands
 
--   [amplifier](TCPIP_amplifier "wikilink") → register and control
+-   [amplifier](TCPIP-amplifier "wikilink") → register and control
     amplifier clients
--   [antenna_list](TCPIP_antenna_list "wikilink") → retrieve a list of
+-   [antenna-list](TCPIP-antenna-list "wikilink") → retrieve a list of
     available antennas
--   [atu](TCPIP_atu "wikilink") → antenna tuner commands
--   [audio client](TCPIP_audio_client "wikilink") → Add/Remove/Set
+-   [atu](TCPIP-atu "wikilink") → antenna tuner commands
+-   [audio client](TCPIP-audio-client "wikilink") → Add/Remove/Set
     Gain/Pan of Slices for each client
--   [client](TCPIP_client "wikilink") → identify, register or make
+-   [client](TCPIP-client "wikilink") → identify, register or make
     changes to client settings
--   [cw](TCPIP_cw "wikilink") → make changes to the CW keyer or CW mode
+-   [cw](TCPIP-cw "wikilink") → make changes to the CW keyer or CW mode
     parameters
--   [cwx](TCPIP_cwx "wikilink") → send CW with ASCII characters and
+-   [cwx](TCPIP-cwx "wikilink") → send CW with ASCII characters and
     update/play the CW macros
--   [dax](TCPIP_dax "wikilink") → control DAX subsystem, subscribe to
+-   [dax](TCPIP-dax "wikilink") → control DAX subsystem, subscribe to
     audio or I/Q samples
--   [display pan](TCPIP_display_pan "wikilink") → creation and control
+-   [display pan](TCPIP-display-pan "wikilink") → creation and control
     of panadapter displays
--   [display panf](TCPIP_display_panf "wikilink") → creation and
+-   [display panf](TCPIP-display-panf "wikilink") → creation and
     control of panafall displays
--   [eq](TCPIP_eq "wikilink") → adjust RX or TX equalizer
--   [file](TCPIP_file "wikilink") → file upload interface for updating
+-   [eq](TCPIP-eq "wikilink") → adjust RX or TX equalizer
+-   [file](TCPIP-file "wikilink") → file upload interface for updating
     the radio, importing settings and loading waveforms
--   [filt](TCPIP_filt "wikilink") → adjust slice receiver filter
+-   [filt](TCPIP-filt "wikilink") → adjust slice receiver filter
     settings
--   [info](TCPIP_info "wikilink") → get radio information such as model
+-   [info](TCPIP-info "wikilink") → get radio information such as model
     and serial number
--   [interlock](TCPIP_interlock "wikilink") → adjust transmitter
+-   [interlock](TCPIP-interlock "wikilink") → adjust transmitter
     interlock settings, TX1/2/3 outputs, timeouts, etc.
--   [keepalive](TCPIP_keepalive "wikilink") → enable or disable the
+-   [keepalive](TCPIP-keepalive "wikilink") → enable or disable the
     TCP/IP channel keepalive system
--   [memory](TCPIP_memory "wikilink") → update and display memories
--   [message](TCPIP_message "wikilink") → display an important message
+-   [memory](TCPIP-memory "wikilink") → update and display memories
+-   [message](TCPIP-message "wikilink") → display an important message
     on client systems
--   [meter](TCPIP_meter "wikilink") → control or list meters in radio
--   [mic](TCPIP_mic "wikilink") → adjust mic settings or change mic
+-   [meter](TCPIP-meter "wikilink") → control or list meters in radio
+-   [mic](TCPIP-mic "wikilink") → adjust mic settings or change mic
     source
--   [mixer](TCPIP_mixer "wikilink") → adjust audio mixer settings
--   [name](TCPIP_name "wikilink") → identify the name of the current
+-   [mixer](TCPIP-mixer "wikilink") → adjust audio mixer settings
+-   [name](TCPIP-name "wikilink") → identify the name of the current
     client program
--   [ping](TCPIP_ping "wikilink") → inform the keep-alive mechanism
+-   [ping](TCPIP-ping "wikilink") → inform the keep-alive mechanism
     that the client remains active
--   [profile](TCPIP_profile "wikilink") → save, load or get info on
+-   [profile](TCPIP-profile "wikilink") → save, load or get info on
     transmit or global profiles
--   [preamp](TCPIP_preamp "wikilink") → adjust preamplifier settings on
+-   [preamp](TCPIP-preamp "wikilink") → adjust preamplifier settings on
     an SCU
--   [radio](TCPIP_radio "wikilink") → adjust radio name or callsign or
+-   [radio](TCPIP-radio "wikilink") → adjust radio name or callsign or
     change GPS parameters
--   [read_mclpower](TCPIP_read_mclpower "wikilink") → read power in dBm
+-   [read_mclpower](TCPIP-read-mclpower "wikilink") → read power in dBm
     from attached Mini-Circuits USB Power Meter
--   [remote_audio](TCPIP_remote_audio "wikilink") → control audio to a
+-   [remote_audio](TCPIP-remote-audio "wikilink") → control audio to a
     remote client
--   [slice](TCPIP_slice "wikilink") → creation or manipulation of slice
+-   [slice](TCPIP-slice "wikilink") → creation or manipulation of slice
     receivers
--   [spot](TCPIP_spot "wikilink") → create, modify, remove spots that
+-   [spot](TCPIP-spot "wikilink") → create, modify, remove spots that
     show up on the Panadapter
--   [stream](TCPIP_stream "wikilink") → create or remove radio data
+-   [stream](TCPIP-stream "wikilink") → create or remove radio data
     streams (for use in DAX, for exmaple)
--   [sub](TCPIP_sub "wikilink") → creation of status subscriptions to
+-   [sub](TCPIP-sub "wikilink") → creation of status subscriptions to
     objects
--   [scu](TCPIP_scu "wikilink") → manipulation of Spectrum Capture
+-   [scu](TCPIP-scu "wikilink") → manipulation of Spectrum Capture
     Units (SCUs) including preamplifiers, etc.
--   [tnf](TCPIP_tnf "wikilink") → create/save/adjust tracking notch
+-   [tnf](TCPIP-tnf "wikilink") → create/save/adjust tracking notch
     filter (TNF) settings
--   [trace](TCPIP_trace "wikilink") → return results of a command trace
--   [transmit](TCPIP_transmit "wikilink") → adjust transmitter settings
+-   [trace](TCPIP-trace "wikilink") → return results of a command trace
+-   [transmit](TCPIP-transmit "wikilink") → adjust transmitter settings
     including mic levels, monitor levels, vox settings, power and tune
     settings
--   [unsub](TCPIP_unsub "wikilink") → removal of status subscriptions
+-   [unsub](TCPIP-unsub "wikilink") → removal of status subscriptions
     to objects
--   [version](TCPIP_version "wikilink") → report versions of radio
+-   [version](TCPIP-version "wikilink") → report versions of radio
     firmware that are currently running
--   [waveform](TCPIP_waveform "wikilink") → register and control
+-   [waveform](TCPIP-waveform "wikilink") → register and control
     waveforms
--   [xmit](TCPIP_xmit "wikilink") → place or remove the radio from
+-   [xmit](TCPIP-xmit "wikilink") → place or remove the radio from
     transmit
--   [xvtr](TCPIP_xvtr "wikilink") → create, remove or adjust
+-   [xvtr](TCPIP-xvtr "wikilink") → create, remove or adjust
     transverter settings
