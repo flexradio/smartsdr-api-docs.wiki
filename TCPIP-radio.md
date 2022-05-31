@@ -146,11 +146,12 @@ Response Example:
 
     C[D]<seq_number>|radio static_net_params ip=<num.num.num.num> gateway=<num.num.num.num> netmask=<num.num.num.num>
 
-    note: if no ip, gateway, or netmask is set- static_net_params will reset
+    To reset to DHCP: send the command with no ip, gateway, or netmask.
+    Note: Radio must be restarted following this command for the network changes to take effect.
 
 Example:
 
-    C21|radio static_net_params ip=000.000.00.00
+    C21|radio static_net_params ip=192.168.0.101 gateway=192.168.0.1 netmask=255.255.255.0
 
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
