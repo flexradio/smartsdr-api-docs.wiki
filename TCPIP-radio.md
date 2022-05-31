@@ -146,7 +146,7 @@ Response Example:
 
     C[D]<seq_number>|radio static_net_params ip=<num.num.num.num> gateway=<num.num.num.num> netmask=<num.num.num.num>
 
-    To reset to DHCP: send the command with no ip, gateway, or netmask.
+    To reset to DHCP: send the command with `radio static_net_params reset`.
     Note: Radio must be restarted following this command for the network changes to take effect.
 
 Example:
