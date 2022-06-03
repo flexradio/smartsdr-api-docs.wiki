@@ -1,10 +1,17 @@
 ### CREATE
 
-    C[D]<seq_number>|stream create [dax=<dax_channel|0>] [daxiq=<dax_iq_channel|0>] [port=<port_number>] [ip=<ip_address>]
+    C[D]<seq_number>|stream create type=dax_rx dax_channel=<num>
+    C[D]<seq_number>|stream create type=dax_tx
+    C[D]<seq_number>|stream create type=dax_iq daxiq_channel=<num>
+    C[D]<seq_number>|stream create type=dax_mic
+    C[D]<seq_number>|stream create type=remote_audio_rx compression=none|opus
+    C[D]<seq_number>|stream create type=remote_audio_tx
 
-Example:
+Examples:
 
-    C19|ping
+    C19|stream create type=dax_rx dax_channel=3
+    C20|stream create type=dax_iq daxiq_channel=1
+    C21|stream create type=remote_radio_rx compression=opus
 
 See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
@@ -31,7 +38,7 @@ Response Example:
 
 Example:
 
-    C19|ping
+    C19|stream remove 0x84000000
 
 See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
