@@ -56,7 +56,6 @@ table below:
 | show_tx_in_waterfall    | enable/disable                                                                              |
 | speech_processor_enable | enable (speech_processor_enable=1) or disable (speech_processor_enable=0) speech processing |
 | speech_processor_level  | speech processing level: 0=normal, 1=DX, 2=DX+                                              |
-| tune                    | initiate (tuning=1) or terminate (tuning=0) tuning                                          |
 | tunepower               | tuning power level: range 0-100                                                             |
 | vox                     | enable/disable                                                                              |
 | vox_level               | range 0-100                                                                                 |
