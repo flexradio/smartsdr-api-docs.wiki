@@ -24,6 +24,8 @@ Add a spot to the radio. Added in SmartSDR v2.3.
     <trigger_action>   = Optional. Determines what to do when the spot is triggered (clicked on).  Set to Tune (default, radio tunes active or closest Slice in the Panadapter, or creates one
     if necessary, to the spot rx_freq) or None (no effect by the radio, client may implement custom behavior).
 
+Adding a new spot with the same RX Frequency and Callsign will simply update the existing Spot's fields with the information provided. 
+
 Example:
 
     C179|spot add rx_freq=14.178 callsign=KE5DTO mode=USB color=#FF0000FF source=N1MM spotter_callsign=N5AC timestamp=1533196800 lifetime_seconds=3600 priority=4 comment=thanks
@@ -65,7 +67,7 @@ Modify an existing spot using the spot index.
     <source>           = Optional. A description of where the spot data originated.
     <spotter_callsign> = Optional. The reported callsign of the spotter.
     <timestamp>        = Optional. The reported timestamp of the spot in Unix time (seconds since midnight Jan 1, 1970 UTC).
-    <lifetime_seconds> = Optional. The lifetime in seconds to keep the spot.  After this period, the spot will automatically be removed.  The default 0 says not to automatically remove it.
+    <lifetime_seconds> = Optional. The lifetime in seconds to keep the spot.  After this period, the spot will automatically be removed.  The default 0 says not to automatically remove it.  Note that the lifetime is in seconds since the spot originated, not from when this value is set.
     <priority>         = Optional. The priority of a spot in the range 1-5 where 1 is the most important and 5 is the least.  This helps to promote more important spots for greater
     visibility when many spots are shown on the Panadapter.
     <comment>          = Optional. Any additional reported comments for the spot. These are shown in tooltips when hovering over the spot (or right-clicking in Maestro or M models).
