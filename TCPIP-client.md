@@ -14,7 +14,7 @@ maximize information for debugging.
 
 Example:
 
-    C44|client bind 72E8C7F3-5766-4ADF-9286-EBF2F525C77
+    C44|client bind client_id=72E8C7F3-5766-4ADF-9286-EBF2F525C77
 
 See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
