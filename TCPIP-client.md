@@ -8,7 +8,7 @@ but in and of itself performs no function in the radio. It is
 recommended that non-GUI clients send the statement when they bind to
 maximize information for debugging.
 
-    C[D]<seq_number>|client bind <client_id>
+    C[D]<seq_number>|client bind client_id=<client_id>
 
     <client_id>       =  the client_id of the GUI client that this non-GUI client intends to "follow"
 
