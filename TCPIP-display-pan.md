@@ -137,7 +137,7 @@ Example:
 | reset_band  | reset the band                                                        
 |
 | autocenter  | auto center the panadapter \<1\|0\>                                                        
-|
+| 
 | line_duration  | set the waterfall line duration <1-100>                                                        
 |
 
