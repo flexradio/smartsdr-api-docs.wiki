@@ -132,14 +132,11 @@ Example:
 | port        | change the target port number for the data[^1]                                                                                                                                          |
 | ant         | change the antenna for this display. The valid list of antennas can be retrieved with the [TCP/IP antenna list](TCPIP-antenna-list "wikilink") command                                 |
 | rfgain      | change the rfgain for the SCU. The valid range for this command must be found using the rfgain_info command.[^2]                                                                        |
-| average     | change the level of averaging displayed \<0-100\>                                                                                                                                       |
+| average     | change the level of averaging displayed \<0-100\>                                                                                                                    |
 | band        | set which band is being used for the panafall. If specifying a regular HF band, command takes the form of band=<num> . If specifying a XVTR band, command takes the form of band=x<num> | 
-| reset_band  | reset the band                                                        
-|
-| autocenter  | auto center the panadapter \<1\|0\>                                                        
-| 
-| line_duration  | set the waterfall line duration <1-100>                                                        
-|
+| reset_band  | reset the band |
+| autocenter  | auto center the panadapter \<1\|0\> | 
+| line_duration  | set the waterfall line duration <1-100> |
 
 
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
