@@ -135,7 +135,12 @@ Example:
 | average     | change the level of averaging displayed \<0-100\>                                                                                                                                       |
 | band        | set which band is being used for the panafall. If specifying a regular HF band, command takes the form of band=<num> . If specifying a XVTR band, command takes the form of band=x<num> |
 | reset_band  | reset the band                                                                                                                                                                          |
-| autocenter | auto center the panadapter \<1\|0\>                                                                                                                                                     |
+| autocenter | auto center the panadapter \<1\|0\>    
+|
+| Waterfall Related parameters
+|
+| line_duration | set the waterfall line duration <1-100> | this gives an exponential integration from 40ms -> 5 seconds                                                                                                                                                |
+
 
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
