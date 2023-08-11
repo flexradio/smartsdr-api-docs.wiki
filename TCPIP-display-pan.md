@@ -137,8 +137,6 @@ Example:
 | reset_band  | reset the band                                                                                                                                                                          |
 | autocenter  | auto center the panadapter \<1\|0\>    
 |
-| Waterfall Related parameters
-|
 | line_duration | set the waterfall line duration <1-100> | this gives an exponential integration from 40ms -> 5 seconds                                                                                                                                                |
 
 
