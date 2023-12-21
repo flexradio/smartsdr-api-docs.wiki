@@ -137,6 +137,7 @@ Example:
 | reset_band  | reset the band | 
 | autocenter  | auto center the panadapter \<1\|0\> | 
 | line_duration  | set the waterfall line duration <1-100> |
+| daxiq_channel | set the associated DAX IQ Channel <1-4> |
 
 
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
