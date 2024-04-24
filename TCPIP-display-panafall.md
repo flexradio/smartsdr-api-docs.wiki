@@ -6,7 +6,7 @@ Create a panafall display.
 Panafall successfully today. Issue \#2323 has been added to address this
 bug.</span>
 
-    C[D]<seq_number>|display panf c freq=<frequency> [ant=[antenna]] [x=[width]] [y=[height]]
+    C[D]<seq_number>|display panafall c freq=<frequency> [ant=[antenna]] [x=[width]] [y=[height]]
 
     <frequency>    = frequency in MHz, up to 15 significant digits
     [antenna]      = (optional) antenna port designator (ANT1, ANT2, RX_A, RX_B, XVTR)
@@ -15,7 +15,7 @@ bug.</span>
 
 Example:
 
-    C21|display pan c 10.0 1 800 400
+    C21|display panafall c 10.0 1 800 400
 
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
@@ -46,13 +46,13 @@ Response Example:
 
 Remove (delete) a panafall display
 
-    C[D]<seq_number>|display panf r <stream_id>
+    C[D]<seq_number>|display panafall r <stream_id>
 
     <stream_id>    =  the panafall stream ID returned in the prior create command
 
 Example:
 
-    C19|display panf r 0x40000000
+    C19|display panafall r 0x40000000
 
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
@@ -76,13 +76,13 @@ the RF Gain is a function of hardware implementations, each radio may
 have different control settings. This command retrieves the details that
 will make implementation of a control surface possible.
 
-    C[D]<seq_number>|display panf rfgain_info <stream_id>
+    C[D]<seq_number>|display panafall rfgain_info <stream_id>
 
     <stream_id>    =  the panafall stream ID returned in the prior create command
 
 Example:
 
-    C21|display panf rfgain_info 0x40000000
+    C21|display panafall rfgain_info 0x40000000
 
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
@@ -113,14 +113,14 @@ and 20 if possible.
 Change parameters that affect the panafall display or underlying
 hardware
 
-    C[D]<seq_number>|display panf s <stream_id> <param=value> [<param=value>...]
+    C[D]<seq_number>|display panafall s <stream_id> <param=value> [<param=value>...]
 
     <stream_id>    =  the panafall stream ID returned in the prior create command
     <param=value>  =  a parameter and new value to be changed (one or more of these)
 
 Example:
 
-    C12|display panf s xpixels=1000 ypixels=500
+    C12|display panafall s xpixels=1000 ypixels=500
 
 | Parameter            | Meaning and Values \|+Valid set parameters                                                                                                                                              |
 |----------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
