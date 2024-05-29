@@ -17,7 +17,7 @@
 -   [SmartSDR GUI Behaviors](SmartSDR-GUI-Behaviors "wikilink")
 -   [SmartSDR FlexLib .NET API](SmartSDR-FlexLib-.NET-API "wikilink")
 -   [Programming the API: a Primer by
-    G3WGV](https://www.dropbox.com/s/0xv90d2gq4n5x58/A%20Flex%206000%20API%20Primer%20V1-002.pdf?dl=1)
+    G3WGV](https://g3wgv.com/flexradio/API-Primer-V1.002.pdf)
 
 ## PowerGenius API
 
