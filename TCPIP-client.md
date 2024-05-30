@@ -214,7 +214,9 @@ Response Example:
 ### UDPPORT
 
 Provides the radio with the UDP port that should be used on the client
-to receive streaming VITA-49 UDP data
+to receive streaming VITA-49 UDP data. This command should be entered once
+at the start of a session. Issuing this command to change the UDP port after
+streaming of UDP data has begun has an undefined behavior.
 
     C[D]<seq_number>|client udpport <port>
 
