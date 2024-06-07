@@ -44,6 +44,7 @@ for details on the format of the response messages from the radio
 | 00000000     |         | OK                                      |
 | 5000002C     |         | Incorrect number of parameters          |
 | 500000C2     |         | Transmit not allowed due to other client transmitting|
+
 Responses
 
 Response Example:
