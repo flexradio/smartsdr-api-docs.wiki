@@ -18,7 +18,7 @@ for details on the format of the response messages from the radio
 |--------------|---------|-----------------------------------------|
 | 00000000     |         | OK                                      |
 | 5000002C     |         | Incorrect number of parameters          |
-
+| 31000004     |         | SL_W_NOTHING_TO_SEND                    |
 Responses
 
 Response Example:
