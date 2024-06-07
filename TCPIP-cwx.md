@@ -125,6 +125,7 @@ for details on the format of the response messages from the radio
 |--------------|---------|---------------------------------------------------|
 | 00000000     |         | OK                                                |
 | 5000002C     |         | Incorrect number of parameters                    |
+| 10000003     |         | Nothing to erase                                  |
 
 Responses
 
@@ -154,6 +155,8 @@ for details on the format of the response messages from the radio
 |--------------|---------|--------------------------------------------------|
 | 00000000     |         | OK                                               |
 | 5000002C     |         | Incorrect number of parameters                   |
+| 50000090     |         | Index invalid                                    |
+| 50000091     |         | Insert failed                                    |
 
 Responses
 
