@@ -9,128 +9,323 @@ The PowerGenius TCP/IP API performs the following functions:
 4.  Locating amplifiers via the discovery protocol
 
 The command API is accessed using a TCP/IP socket connection to port
-???? of the amplifier. To locate amplifier on the local network, use the
-????
+9008 of the amplifier. 
+
+## PowerGenius Discovery
+The PGXL broadcasts discovery packets on the local subnet *(usually 255.255.255.0)* using UDP port 9008.  To locate amplifier on the local network, listen on port 9008 UDP for the discovery packet.
+
+*Note: PGXL discovery broadcasts are not on the global subnet (255.255.255.255), like the radios.*
+
+The following regex will identify the datagram payload is from a PGXL. At that point there are name=value pairs in the payload that will further identify the PGXL.
+
+```
+^(?<model>[^\s]+)\s+ip=(?<ip>\d{1,3}(?:\.\d{1,3}){3})\s+v=(?<firmwareVersion>[^\s]+)\s+serial=(?<serialNumber>[^\s]+)\s+nickname=(?<nickname>[^\s]+)$
+```
 
 ## PowerGenius TCP/IP Command Protocol
 
-### Command Prologue
+Contents
 
-Upon connecting to the client port, SmartSDR will provide the version
-number of the interface and the client handle identifier. Both of these
-are provided each time the client connects to the radio.
+[Overview](#overview)
 
-#### VERSION
+[TCP/IP Command Protocol](#tcpip-command-protocol)
 
-Protocol version is sent from the radio to the client to notify the
-client of the protocol version to be used.
+[Command Format](#command-format)
 
-    V<d.e.a.b>
+[Response Format](#response-format)
 
-    V          = indicates version information
-    <d.e.a.b>  = major version number in decimal '.' minor version number in decimal '.' a '.' b
+[Command and Control API](#command-and-control-api)
 
+[Amplifier Creation (FLEX Amplifier API)](#amplifier-creation-flex-amplifier-api)
+
+[Meter Creation (FLEX Meter API)](#meter-creation-flex-meter-api)
+
+[Interlock Creation (FLEX Interlock API)](#interlock-creation-flex-interlock-api)
+
+[Keepalive Enable (FLEX Amplifier API)](#keepalive-enable-flex-amplifier-api)
+
+[Interlock Disable (FLEX Interlock API)](#interlock-disable-flex-interlock-api)
+
+[Ping (FLEX Amplifier API)](#ping-flex-amplifier-api)
+
+[Message (FLEX API)](#message-flex-api)
+
+[Discovery and Connect Process.](#discovery-and-connect-process)
+
+[Meter Creation](#meter-creation)
+
+[PTT and Frequency (Band) Data](#ptt-and-frequency-band-data)
+
+[PowerGeniusXL Configuration and Status API](#powergeniusxl-configuration-and-status-api)
+
+[Overview](#overview-1)
+
+[API Commands and Responses](#api-commands-and-responses)
+
+[Retrieve Amplifier Status](#retrieve-amplifier-status)
+
+[Read Amplifier Setup](#read-amplifier-setup)
+
+[Read Interface Configuration](#read-interface-configuration)
+
+[Read CAT Radio Configuration](#read-cat-radio-configuration)
+
+[Read FlexRadio Configuration](#read-flexradio-configuration)
+
+[Set Interface Configuration](#set-interface-configuration)
+
+[Set CAT Radio Configuration](#set-cat-radio-configuration)
+
+[Set FlexRadio Configuration](#set-flexradio-configuration)
+
+[Save Configuration](#save-configuration)
+
+[API Usage Examples](#api-usage-examples)
+
+## Overview
+
+This API allows for the configuration and control of the PowerGenius XL amplifier via IP network, enabling the creation of various meters, information retrieval, antenna interlocking, status monitoring, and system keepalive.
+
+All API communications to the amplifier is over a TCP connection on port: 9008
+
+## TCP/IP Command Protocol
+
+**Command Prologue**
+
+Upon connecting to the client port, the PGXL will provide the firmware version installed, followed and optional 'AUTH' phrase if the client connection is initiated from WAN.
+
+This information is provided each time the client connects to the Antenna Genius.
+
+```
+V<a.b.c> [ AUTH]
+V          = indicates version information
+<a.b.c>    = major version number in decimal '.' minor version number in decimal '.' build version number in decimal
+AUTH       = if the client connection is initiated from WAN, the client must authenticate itself
+```
+
+## Command Format
+
+Once the connection is established, the client may begin sending commands to the device. Commands follow a general ASCII format. Command format (from client to device):
+
+```
+C<seq_number>|command<terminator>
+C             = indicates a command
+<seq_number>  = sequence number, numeric, 1 to 255
+<terminator>  = 0x0D
+```
+
+## Response Format
+
+All commands receive responses from the device. At least one response will be sent for each command received by the client. The response is tied to the command by the sequence number supplied by the client. This sequence number will be echoed back to the client in the response. The client should check the hex response to determine if the command issued was successful. A zero (0) value indicates success. Any other value represents a failure of the command to execute. The response value is unique and provides insight into the failure mode. It is recommended that any decisions that are made by the client based on a response should use the hexadecimal response to make the decisions. Response Format (from device to client):
+
+```
+R<seq_number>|<hex_response>|<message>
+<seq_number>   = numeric, up to 32-bits -- echoed from the command sent from the client
+<hex response> = ASCII hexadecimal number 
+<message>      = response value for parsing
+```
+
+**Status Format**
+
+Objects in the device will send out status when they are changed. To find out about objects, the client must have subscribed to the status for the object. Status messages are asynchronous and can be sent to the client at any time. Status Format (from device to client):
+
+```
+S<0>|<message>
+```
+
+## Command and Control API
+
+### Amplifier Creation (FLEX Amplifier API)
+
+-   **Command**: `amplifier create`
+-   **Parameters**:
+    -   `ip` - The IP address of the amplifier.
+    -   `port` - The network port number for command and control.
+    -   `model` - The amplifier model identifier.
+    -   `serial_num` - The serial number of the amplifier.
+    -   `ant` - Defines the connection map between the FLEX ANT1/2 ports and the PGXL A/B ports.
+
+```
 Example:
+amplifier create ip=192.168.0.14 port=9008 model=PowerGeniusXL serial_num=2-50/18-0005 ant=ANT1:PORTA,ANT2:PORTB
 
-    V1.0.0.0
+Note: PGXL serial numbers are inconsistently formatted. 
+```
 
-The 'a' and 'b' numbers are developers discretion and are subject to
-change without notice. Generally, no decisions should be made on these
-numbers.
+### Meter Creation (FLEX Meter API)
 
-#### HANDLE
+-   **Command**: `meter create`
+-   **Parameters**:
+    -   `name` - Name identifier for the meter.
+    -   `type` - Type of meter (AMP).
+    -   `min` - Minimum value of the meter reading.
+    -   `max` - Maximum value of the meter reading.
+    -   `units` - Units of the meter reading (DBM, DB, AMPS, TEMP_C).
 
-The handle provided by the radio is a 32-bit hexadecimal number that
-uniquely identifies this client connection. It will subsequently be sent
-to the the client, along with handles of other clients, to denote which
-clients executed actions that triggered [status
-responses](#Status-Format "wikilink"). Handle Information (from radio to
-client):
+```
+Example: (Note the PGXL currently (v3.8.8) creates five meters. SSDR currently uses three (FWD, RL to calc SWR, and PA TEMP). The DRV meter is a recent (v3.8 addition), reporting a drive level against a calibration data.
 
-    H<handle>
+meter create name=FWD type=AMP min=30.0 max=63.01 units=DBM 
+meter create name=RL type=AMP min=34.0 max=60.0 units=DB
+meter create name=DRV type=AMP min=10.0 max=50.00 units=DBM
+meter create name=ID type=AMP min=0.0 max=70.0 units=AMPS
+meter create name=TEMP type=AMP min=0.0 max=100.0 units=TEMP_C
+```
 
-    H         = indicates that the handle follows
-    <handle>  = 32-bit hexadecimal handle
+### Interlock Creation (FLEX Interlock API)
 
+-   **Command**: `interlock create`
+-   **Parameters**:
+    -   `type` - Type of the interlock (AMP). *Note: The value set by the PGXL should be changed to PGXL or more appropriate identifier.*
+    -   `valid_antennas` - List of valid antennas for interlocking.
+    -   `name` - Identifier for the interlock setup.
+    -   `serial` - Serial number associated with the interlock.
+
+### Keepalive Enable (FLEX Amplifier API)
+
+-   **Command**: `keepalive enable`
+-   **Description**: Enables the keepalive functionality to maintain the connection alive. The amplifier will periodically send a ping command to the radio which feeds a watchdog timer.
+
+```
 Example:
+interlock create type=AMP valid_antennas=ANT1,ANT2 name=PG-XL serial=2-50/18-0005
+```
 
-    H6F4EC23D
+### Interlock Disable (FLEX Interlock API)
 
-### Command Format
+-   **Command**: `interlock disable`
+-   **Parameters**:
+    -   `3` - The ID of the interlock to disable.
 
-Once the connection is established, the client may begin sending
-commands to the radio. Commands follow a general ASCII format. Command
-format (from client to radio):
+### Ping (FLEX Amplifier API)
 
-    C[D]<seq_number>|command<terminator>
+-   **Command**: `ping`
+-   **Description**: Checks the connectivity with the amplifier.
 
-    C             = indicates a command
-    D             = optional D after the C requests verbose debug output for this command execution which is returned in the response
-    <seq_number>  = numeric, up to 32-bits
-    <terminator>  = 0x0D, 0x0A, or 0x0D 0x0A
+### Message (FLEX API)
 
-### Response Format
+-   **Command**: `message`
+-   **Parameters**:
+    -   `severity` - The severity level of the message (info, warning, error).
+    -   `code` - A unique code identifying the message.
+    -   `message` - The text message to be logged or displayed.
 
-All commands receive responses from the radio. One and only one response
-will be sent for each command received by the radio. The response is
-tied to the command by the sequence number supplied by the client. This
-sequence number will be echoed back to the client in the response. The
-client should check the hex response to determine if the command issued
-was successful. A zero (0) value indicates success. Any other value
-represents a failure of the command to execute. The response value is
-unique and provides insight into the failure mode. It is recommended
-that any decisions that are made in the client based on a response
-should use the hexadecimal response to make the decisions. Response
-Format (from radio to client):
+```
+Example: 
+message severity=info code=000001 "PGXL is ready for transmissions."
+```
 
-    R<seq_number>|<hex_response>|Message[|Debug output]
+# Discovery and Connect Process.
 
-    <seq_number>   = numeric, up to 32-bits -- echoed from the command sent from the client
-    <hex response> = ASCII hexadecimal number (32-bit) return value (see table below for possibilities)
-    <message>      = response value for parsing
-    <debug output> = optional debug free-format text to assist in application development.
+When “paired” with a radio, the PGXL will open the FLEX discovery port and filter the payloads of those UDP packets for a serial number that matches the paired value. The PGXL then connects to the radio as a non-gui client, parsing the initial state dump from the radio.
 
-It is generally not recommended that the debug output be parsed by
-computer to extract information since the debug output could change at
-any time.
+The amplifier then registers itself as an “Amplifier” using the FLEX Amplifier API. The firmware then queries the radio for any remaining gaps in state, subscribes to or creates the object(s) it needs to track for operation and metering.
 
-A list of responses can be found on the
-[known responses](Known-API-Responses "wikilink") page.
+# Meter Creation
 
-### Status Format
+The PGXL uses the FLEX Metering protocol and process described here:  
+[Metering Protocol](Metering-Protocol "wikilink")
 
-Objects in the radio will send out status when they are changed. To find
-out about objects, the client must have either subscribed to status for
-the object ot controlled the object first (in which case an automatic
-subscription is entered on the client's behalf). Status messages are
-asynchronous and can be sent to the client at any time. Status Format
-(from radio to client):
+# PTT and Frequency (Band) Data
 
-    S<handle>|<message>
+Frequency or band data is parsed from data returned asynchronously from a paired FLEX transceiver via a subscription to the radios slice subsystem. Note it is possible to subscribe to slice changes from up to two radios.
 
-    <handle>    = the handle of the client that triggered the update (or 0 for a command line/system change)
-    <message>   = status value for parsing
+The amplifier will track the TX flag and use that where it can prepare the amplifier for a transmission for a slice frequency. If no TX flag is set, the amplifier will not switch bands, but will use a just-in-time mechanism. Note the amplifier will not enable PTT via the LAN mechanism if paired with a FLEX transceiver.
 
-The period character is used as a decimal separator independent of
-locale. A detailed list of status responses can be found in [SmartSDR
-Status Responses](SmartSDR-Status-Responses "wikilink")
+If hard-wired PTT is in use, the amplifier will follow the external PTT signal. Note that there is PTT in and out on the amplifier. A PTT signal asserted at the PTT in port will not be reflected to the PTT out until the amplifier is ready to accept RF.
 
-### Message Format
+Band data can come from multiple sources.
 
-Messages from the radio can be emitted to the client to let the client
-know about various status changes, alarms, etc. inside the radio.
-Messages are generally free format and also have a 32-bit message number
-so that they may be trapped by the client and displayed differently if
-appropriate. Message Format (from radio to client):
+1.  Over TCP when paired with a FLEX 6000 transceiver
+2.  CAT/CIV serial
+3.  BCD input
+4.  Pin2Band input
 
-    M<message_num>|<message_text>
+Please refer to the PGXL user guide for specific behaviors related to both PTT and Band data.
 
-    <message_num>    = 32-bit hexadecimal number where bits 24-25 contain the severity of the message (0=Informational, 1=Warning, 2=Error, 3=Fatal Error)
-    <message_text>   = text to show operator if this message should be displayed
+# PowerGeniusXL Configuration and Status API
 
-If command A is executed before command B, all status reported by
-command A will be sent before the first status reported by command B.
+## Overview
 
-A detailed list of messages can be found in ???
+This API facilitates communication between the PowerGeniusXL amplifier and a windows application for configuration and status monitoring. Commands are issued to the amplifier and responses are received back, providing near-enough real-time data and control.
 
-## PowerGenius TCP/IP Commands
+# API Commands and Responses
+
+## Retrieve Amplifier Status
+
+-   **Command**: `status`
+-   **Response**: Returns the current state of the amplifier with detailed status and meter information.
+
+## Read Amplifier Setup
+
+-   **Command**: `setup read`
+-   **Response**: Provides the current basic configuration information including nickname, fan mode, MeFFA state and LED intensity.
+
+## Read Interface Configuration
+
+-   **Command**: `ifconf read`
+-   **Response**: Returns network configuration details such as IP address, netmask, gateway, and DHCP status.
+
+## Read CAT Radio Configuration
+
+-   **Command**: `catradio read={A|B}`
+-   **Response**: Provides the current configuration of the CAT radio for the specified slice (A or B).
+
+## Read FlexRadio Configuration
+
+-   **Command**: `flexradio read={A|B}`
+-   **Response**: Returns the FlexRadio configuration details for the specified slice (A or B).
+
+## Set Interface Configuration
+
+-   **Command**: `ifconf address={ip} netmask={netmask} gateway={gateway} dhcp={true|false}`
+-   **Response**: Confirms the set network configuration.
+
+## Set CAT Radio Configuration
+
+-   **Command**: `catradio ampslice={A|B} active={0|1} type={None} baud={baudrate} parity={N} stopbits={1} civ={code}`
+-   **Response**: 0   
+    Confirms the CAT serial port radio configuration for the specified slice (A or B).
+
+## Set FlexRadio Configuration
+
+-   **Command**: `flexradio ampslice={A|B} serial={serial} txant={ANT1|ANT2} ptt={LAN} active={1}`
+-   **Response**: 0  
+    Confirms the FlexRadio configuration for the specified slice (A or B).
+
+## Save Configuration
+
+-   **Command**: `save`
+-   **Asynchronous Status**: Indicates the amplifier is rebooting after saving the configuration.
+
+## API Usage Examples
+
+To retrieve the current status of the amplifier:
+
+```
+C0|status
+R0|state=STANDBY ... meffa=OFF
+```
+
+To read the current network interface configuration:
+
+```
+C0|ifconf read
+R0|address=192.168.0.14 ... gateway-status=192.168.0.1
+```
+
+To configure FlexRadio for port A:
+
+```
+C0|flexradio ampslice=A serial=1718-9765-6601-2203 txant=ANT1 ptt=LAN active=1
+R0|serial=1718-9765-6601-2203 txant=ANT1 ptt=LAN active=1
+```
+
+To save the current configuration and reboot the amplifier:
+
+```
+save
+
+Asynchronously reported: 
+S|state=REBOOT
+```
