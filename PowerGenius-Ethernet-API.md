@@ -58,6 +58,8 @@ Contents
 
 [PowerGeniusXL Configuration and Status API](#powergeniusxl-configuration-and-status-api)
 
+## PowerGeniusXL Configuration and Status API
+
 [Overview](#overview-1)
 
 [API Commands and Responses](#api-commands-and-responses)
