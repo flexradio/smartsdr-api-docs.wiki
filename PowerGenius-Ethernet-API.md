@@ -21,8 +21,17 @@ The following regex will identify the datagram payload is from a PGXL. At that p
 ```
 ^(?<model>[^\s]+)\s+ip=(?<ip>\d{1,3}(?:\.\d{1,3}){3})\s+v=(?<firmwareVersion>[^\s]+)\s+serial=(?<serialNumber>[^\s]+)\s+nickname=(?<nickname>[^\s]+)$
 ```
+### Connection Limits
 
-## PowerGenius TCP/IP Command Protocol
+The PGXL’s network stack, incorporating both Ethernet MAC and TCP/IP configurations, imposes inherent limits on the number of simultaneous connections it can handle. Built on the Microchip Harmony stack, the PGXL firmware supports a maximum of 10 TCP and 10 UDP simultaneous connections. This includes all network interactions such as control commands, data streaming, and status updates. When these limits are exceeded, new connections may be refused or existing ones dropped, leading to communication breakdowns and potential device lock-up.
+
+Paired with a radio, the PGXL uses three connections: one inbound TCP, one outbound TCP, and one UDP for meter data streaming. Each instance of the PGXL Windows app and third-party apps like Node-Red also consume a TCP connection. The network stack attempts to reuse connections, but long operation times can prevent full resource recovery, orphaning connections.
+
+Several factors can contribute to reaching the connection limits, including aggressive polling from third-party applications and multiple networked devices requiring their own connections. The 10 TCP/UDP connection limits are also affected by OS and stack services like DHCP and DNS. Bugs in any connected device or software can exacerbate this issue. The PGXL firmware configuration is static, with values selected based on finite available memory and other resources, meaning its capacity to handle connections is fixed and cannot dynamically adjust to higher demands.
+
+To mitigate these issues, it is crucial to manage connections wisely and keep the firmware up-to-date, as updates often include improvements and fixes for managing connections more efficiently. Rebooting the PGXL after firmware upgrades in connected devices can also help. While the PGXL firmware may not be bug-free, the described limitations are more an indication of the need for optimal connection management rather than a software defect.
+
+## PowerGeniusXL TCP/IP Command Protocol
 
 Contents
 
