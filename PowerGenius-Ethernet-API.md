@@ -29,7 +29,7 @@ Paired with a radio, the PGXL uses three connections: one inbound TCP, one outbo
 
 Several factors can contribute to reaching the connection limits, including aggressive polling from third-party applications and multiple networked devices requiring their own connections. The 10 TCP/UDP connection limits are also affected by OS and stack services like DHCP and DNS. Bugs in any connected device or software can exacerbate this issue. The PGXL firmware configuration is static, with values selected based on finite available memory and other resources, meaning its capacity to handle connections is fixed and cannot dynamically adjust to higher demands.
 
-To mitigate these issues, it is crucial to manage connections wisely and keep the firmware up-to-date, as updates often include improvements and fixes for managing connections more efficiently. Rebooting the PGXL after firmware upgrades in connected devices can also help. While the PGXL firmware may not be bug-free, the described limitations are more an indication of the need for optimal connection management rather than a software defect.
+To mitigate these issues, it is crucial to manage connections wisely and keep the firmware up-to-date, as updates often include improvements and fixes for managing connections more efficiently. 
 
 ## PowerGeniusXL TCP/IP Command Protocol
 
