@@ -70,13 +70,13 @@ the RF Gain is a function of hardware implementations, each radio may
 have different control settings. This command retrieves the details that
 will make implementation of a control surface possible.
 
-    C[D]<seq_number>|display pan rfgain_info <stream_id>
+    C[D]<seq_number>|display panf rfgain_info <stream_id>
 
-    <stream_id>    =  the panadapter stream ID returned in the prior create command
+    <stream_id>    =  the panafall stream ID returned in the prior create command
 
 Example:
 
-    C24|display pan rfgain_info 0x40000000
+    C24|display panf rfgain_info 0x40000000
 
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
@@ -134,6 +134,7 @@ Example:
 |color_gain   | increase in color <1-100>  |
 | black_level | increase or decrease black level <1-100>|
 | wnb         | enable WNB \<on\|off\> |
+| wnb_level   | changes WNB level <1-100> |
 | line_duration  | set the waterfall line duration <1-100> |
 | daxiq_channel | set the associated DAX IQ Channel <1-4> |
 
