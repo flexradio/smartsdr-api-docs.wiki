@@ -60,7 +60,7 @@ table below:
 | vox                     | enable/disable                                                                              |
 | vox_level               | range 0-100                                                                                 |
 | vox_delay               | delay in ms                                                                                 |
-| filter_low|high         | bandwidth filter frequency: low >= 0, high <= 10000                                                                                            | 
+| filter_low,high         | bandwidth filter frequency: low >= 0, high <= 10000                                                                                            | 
 
 See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
