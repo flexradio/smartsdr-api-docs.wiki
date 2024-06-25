@@ -334,3 +334,7 @@ Responses
 Response Example:
 
     R19|0||
+
+### PTT
+
+Will transition radio between PTT and MOX or key on/off.
