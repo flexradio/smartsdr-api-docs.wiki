@@ -42,3 +42,11 @@ for details on the format of the response messages from the radio
 Responses
 
 Response Example: \<pre\>R14\|0
+
+### DUMP
+
+Lists ATU memory of what mode it's in, memory usage, profile ID, memory frequency, C, L, and High Z values.\<pre\> C\[D\]\<seq_number\>\|atu dump \</pre\>
+
+| Hex Response | Message | Debug Output / Meaning |
+|--------------|---------|------------------------|
+| 00000000     |         | ATU dump success |
