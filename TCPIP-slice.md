@@ -203,8 +203,20 @@ table below:
 | tx            | enable (tx=1) or disable (tx=0) transmission via the specified slice                                                             |
 | txant         | specify the tx antenna port ex: ANT1                                                                                             |
 | wnb           | enable/disable white noise blanker \<on\|off\>                                                                                   |
-| wnb_level     | set the wnb level \<0-100\>                                                                                                      |
-|               |                                                                                                                                  |
+| wnb_level     | set the wnb level \<0-100\>                                                                                                      |                      
+| step          | specifies a step                                                                                                                 |
+| step_list     | returns list of steps                                                                                                            |
+| record        | starts recording <0|1>                                                                                                           |
+| play          | starts playing recording <0|1>                                                                                                   |
+| fm_deviation  | changes the frequency deviation in Hz                                                                                            |
+| dfm_pre_de_emphasis | <T|F>                                                                                                                      |
+| rf_gain       | changes frequency gain <-10|0|10|20|30>                                                                                          |
+| audio_level   | audio level <0-100>                                                                                                              |
+| audio_pan     | pan audio level <0-100>                                                                                                          |
+| sample_rate   | adjust sample rate <24000|48000|96000>                                                                                           |
+| squelch       | enable/disable squelch <1|0>                                                                                                     |
+| squelch_level | squelch level state <1|m|h|<0-100>>                                                                                              |
+| pos_mute      | toggle pos mute <0|1>                                                                                                            |
 
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
