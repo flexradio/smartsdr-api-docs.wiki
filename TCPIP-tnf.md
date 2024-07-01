@@ -67,3 +67,22 @@ Responses
 Response Example:
 
     R19|0|
+
+### DUMP/LIST
+
+Prints shortened output of slice index
+
+    C[D]<seq_number>|tnf dump|list [slice_index]
+
+Example:
+
+    C19|tnf dump 30
+
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
+for details on the format of the response messages from the radio
+
+| Hex Response | Message | Debug Output / Meaning         |
+|--------------|---------|--------------------------------|
+| 00000000     |         | OK                             |
+| 50000016     |         | Malformed Command              |
+| 5000002C     |         | Incorrect number of parameters |
