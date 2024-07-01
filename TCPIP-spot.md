@@ -13,6 +13,7 @@ Add a spot to the radio. Added in SmartSDR v2.3.
     assumed to be the tx_freq.
     <mode>             = Optional. The reported mode of the spot.  This may or may not match the accepted DSPModes defined for a Slice (ideally lsb, usb, cw, am, fm, rtty, psk, ft8, etc) .
     <color>            = Optional. The color to use for the text of the spot in hex ARGB format (e.g. "#AARRGGBB").
+    <background_color> = Optional. Set the color of the background in hex ARGB format.
     <source>           = Optional. A description of where the spot data originated.
     <spotter_callsign> = Optional. The reported callsign of the spotter.
     <timestamp>        = Optional. The reported timestamp of the spot in Unix time (seconds since midnight Jan 1, 1970 UTC).
@@ -64,6 +65,7 @@ Modify an existing spot using the spot index.
     is assumed to be the tx_freq.
     <mode>             = Optional. The reported mode of the spot.  This may or may not match the accepted DSPModes defined for a Slice (ideally lsb, usb, cw, am, fm, rtty, psk, ft8, etc) .
     <color>            = Optional. The color to use for the text of the spot in hex ARGB format (e.g. "#AARRGGBB").
+    <background_color> = Optional. Set the color of the background in hex ARGB format.
     <source>           = Optional. A description of where the spot data originated.
     <spotter_callsign> = Optional. The reported callsign of the spotter.
     <timestamp>        = Optional. The reported timestamp of the spot in Unix time (seconds since midnight Jan 1, 1970 UTC).
