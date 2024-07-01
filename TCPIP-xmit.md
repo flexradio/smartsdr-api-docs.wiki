@@ -31,7 +31,6 @@ message reporting the name of the current state, e.g.
 | TRANSMITTING    | the radio is transmitting                                                                          |
 | TX_FAULT        | the radio has been commanded to transmit, but cannot because an error has occurred                 |
 | UNKEY_REQUESTED | the radio has been commanded to stop transmitting and is settings things up to do so               |
-|                 |                                                                                                    |
 
 Interlock States
 
