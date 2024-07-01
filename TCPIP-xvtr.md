@@ -94,7 +94,7 @@ Response Example:
 
 ### DUMP
 
-Lists the current xvtrs currently stored in the radio
+Lists the current xvtrs stored in the radio
 
     C[D]<seq_number>|xvtr dump
 
