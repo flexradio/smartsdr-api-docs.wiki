@@ -71,3 +71,21 @@ Responses
 Response Example:
 
     R19|0|
+
+### DUMP
+
+Lists SCU Table  
+
+    C[D]<seq_number>|scu dump
+
+Example:
+
+    C19|scu dump
+
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
+for details on the format of the response messages from the radio
+
+| Hex Response | Message | Debug Output / Meaning         |
+|--------------|---------|--------------------------------|
+| 00000000     |         | OK                             |
+| 5000002C     |         | Incorrect number of parameters |
