@@ -71,6 +71,8 @@ Table of parameters that can be set:
 | rx_gain        | adjust the panadapter gain axis and slice meter accord to xvtr setting (floating point number in dB) |
 | rx_only        | sets whether TX is allowed on this xvtr (state \[see below\])                                        |
 | two_meter_int  | use internal 2m (state \[see below\])                                                                |
+| order          | finds current order in xvtr list                                                                     |
+
 
 See [Boolean State](Boolean-State "wikilink") for different text
 representations for a state
@@ -89,3 +91,23 @@ Responses
 Response Example:
 
     R19|0
+
+### DUMP
+
+Lists the current xvtrs currently stored in the radio
+
+    C[D]<seq_number>|xvtr dump
+
+Example:
+
+    C19|xvtr dump
+
+| Hex Response | Message | Debug Output / Meaning         |
+|--------------|---------|--------------------------------|
+| 00000000     |         | OK                             |
+
+Responses:
+
+Response Example:
+
+    R19|xvtr_name
