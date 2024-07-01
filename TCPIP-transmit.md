@@ -27,11 +27,11 @@ Response Example:
 
 Changes various operational parameters specific to transmission.
 
-    C[D]<seq_number>|transmit s <parameter=value> [<parameter=value>...]
+    C[D]<seq_number>|transmit set <parameter=value> [<parameter=value>...]
 
 Example:
 
-    C41|transmit s dax=1
+    C41|transmit set dax=1
 
 Parameters that can be set and the appropriate values are listed in the
 table below:
@@ -73,3 +73,9 @@ for details on the format of the response messages from the radio
 | 50000033     |         | Parameter out of range |
 
 Responses
+
+### BANDSET
+
+Transmission of bandset with configurations
+
+    C[D]<seq_number>|transmit bandset <band_id> <key>=<value> rfpower=<0-100> tunepower=<0-100> hwalc_enabled=<0|1>
