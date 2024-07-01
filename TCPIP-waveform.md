@@ -100,7 +100,53 @@ Response Example:
 
     R19|0|
 
-### Response
+### SET TX
+
+Transmits waveform
+
+    C[D]<seq_number>|waveform set tx
+
+Example:
+
+    C19|waveform set tx 
+
+| Hex Response | Message | Debug Output / Meaning         |
+|--------------|---------|--------------------------------|
+| 00000000     |         | OK                             |
+| 50000016     |         | Malformed Command              |
+| 5000002C     |         | Incorrect number of parameters |
+| 50000081     |         | Invalid Waveform               |
+
+Responses
+
+Response Example:
+
+    R19|1|
+
+### SET LOGGING
+
+Performs data logging
+
+    C[D]<seq_number>|waveform set logging
+
+Example:
+
+    C19|waveform set logging
+
+| Hex Response | Message | Debug Output / Meaning         |
+|--------------|---------|--------------------------------|
+| 00000000     |         | OK                             |
+| 50000016     |         | Malformed Command              |
+| 5000002C     |         | Incorrect number of parameters |
+| 50000081     |         | Invalid Waveform               |
+
+Responses
+
+Response Example:
+
+    R19|1|
+
+### RESPONSE
 
     C[D]<seq_number>|waveform response <sequence>|<response>
 
