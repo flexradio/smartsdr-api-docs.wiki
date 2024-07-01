@@ -76,6 +76,40 @@ Responses
 
 ### BANDSET
 
-Transmission of bandset with configurations
+Bandset configuration settings
+
 
     C[D]<seq_number>|transmit bandset <band_id> <key>=<value> rfpower=<0-100> tunepower=<0-100> hwalc_enabled=<0|1>
+
+Example:
+    
+   C41|transmit bandset 1 <key>=1 rfpower=50 tunepower=30 hwalc_enable=1
+
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
+for details on the format of the response messages from the radio
+
+| Hex Response | Message | Debug Output / Meaning |
+|--------------|---------|------------------------|
+| 00000000     |         | OK                     |
+| 50000016     |         | Malformed command      |
+| 50000033     |         | Parameter out of range |
+
+### MIRROR_FPGA
+
+Transmit mirror_fpga with ip address and port destination
+    
+   C[D]<seq_number>|transmit mirror_fpga off | ip={IP_ADDR} port={DEST_PORT}
+
+Responses
+
+Example:
+
+   C41|transmit mirror_fpga on ip=192.168.20.8 port=32
+
+| Hex Response | Message | Debug Output / Meaning |
+|--------------|---------|------------------------|
+| 00000000     |         | OK                     |
+| 50000016     |         | Malformed command      |
+| 5000002C     |         | Incorrect number of parameters|
+
+Responses
