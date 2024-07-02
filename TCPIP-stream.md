@@ -1,5 +1,7 @@
 ### CREATE
 
+Create a stream
+
     C[D]<seq_number>|stream create type=dax_rx dax_channel=<num>
     C[D]<seq_number>|stream create type=dax_tx
     C[D]<seq_number>|stream create type=dax_iq daxiq_channel=<num>
@@ -32,6 +34,8 @@ Response Example:
 
 ### REMOVE
 
+Remove a stream
+
     C[D]<seq_number>|stream remove <stream_id>
 
     <stream_id> = client stream id of the IQ/Slice stream
@@ -58,6 +62,8 @@ Response Example:
 
 ### GET_ERROR
 
+Get error of a stream
+
     C[D]<seq_number>|stream get_error <stream_id>
 
 Example:
@@ -80,6 +86,8 @@ Response Example:
     R21|0|
 
 ### SET
+
+Set a stream
 
     C[D]<seq_number>|stream set <stream_id> tx=[1|0] daxiq_rate=[24|48|96|192]
 
