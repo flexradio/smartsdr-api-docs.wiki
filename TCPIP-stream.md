@@ -55,3 +55,40 @@ Responses
 Response Example:
 
     R19|0|
+
+### GET_ERROR
+
+    C[D]<seq_number>|stream get_error <stream_id>
+
+Example:
+
+    C21|stream get_error 101
+
+
+| Hex Response | Message | Debug Output / Meaning         |
+|--------------|---------|--------------------------------|
+| 00000000     |         | OK                             |
+| 50000016     |         | Malformed Command              |
+| 50000025     |         | Client Stream ID not found     |
+| 50000059     |         | Invalid Stream ID              |
+| 5000002C     |         | Incorrect number of parameters |
+
+Responses
+
+Response Example:
+
+    R21|0|
+
+### SET
+
+    C[D]<seq_number>|stream set <stream_id> tx=[1|0] daxiq_rate=[24|48|96|192]
+
+Example:
+
+    C18|stream set 87 tx=1 daxiq_rate=48
+
+| Hex Response | Message | Debug Output / Meaning         |
+|--------------|---------|--------------------------------|
+| 00000000     |         | OK                             |
+| 50000016     |         | Malformed Command              |
+| 5000002C     |         | Incorrect number of parameters |
