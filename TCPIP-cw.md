@@ -340,3 +340,8 @@ Response Example:
 Will transition radio between PTT and MOX or key on/off.
       
        C[D]<seq number>|cw ptt [1|0|on|off] time=<timestamp> index=<index>
+
+| Hex Response | Message | Debug Output / Meaning         |
+|--------------|---------|--------------------------------|
+| 00000000     |         | OK                             |
+| 5000002C     |         | Incorrect number of parameters |
