@@ -242,3 +242,38 @@ Responses
 Response Example:
 
     R19|0|
+
+### TEST
+
+Tests sequence or string commands.
+
+    C[D]<seq_number>|cwx test sequence [.][-]...
+
+    C[D]<seq_number>|cwx test string <string>
+
+Example:
+
+    C60|cwx test sequence -... ..- - - .... --- .-.. .
+
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
+for details on the format of the response messages from the radio
+
+| Hex Response | Message | starting radio index for message, block           |
+|--------------|---------|---------------------------------------------------|
+| 00000000     |         | OK                                                |
+| 5000002C     |         | Incorrect number of parameters                    |
+
+### DUMP
+
+Displays parameters of CWX
+
+    C[D]<seq_number>|cwx dump
+
+Example:
+
+    C61|cwx dump
+
+| Hex Response | Message | starting radio index for message, block           |
+|--------------|---------|---------------------------------------------------|
+| 00000000     |         | OK                                                |
+| 5000002C     |         | Incorrect number of parameters                    |
