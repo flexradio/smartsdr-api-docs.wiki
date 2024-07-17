@@ -282,7 +282,7 @@ Response Example:
 
     R21|0|000000F4
 
-### INTERLOCK ready
+### INTERLOCK ready/not_ready
 
 Signal that the external device is now ready to receive RF. This is
 generally sent after the device received an interlock
@@ -295,12 +295,14 @@ Format](SmartSDR-TCPIP-API#Message_Format "wikilink") in the TCP/IP
 command stream.
 
     C[D]<seq_number>|interlock ready <interlock_id>
+    C[D]<seq_number>|interlock not_ready <interlock_id>
 
     < interlock_id >  = the interlock ID received when the interlock was created
 
 Example:
 
     C24|interlock ready 000000F4
+    C24|interlock not_ready 000000F4
 
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
