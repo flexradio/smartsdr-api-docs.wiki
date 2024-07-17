@@ -94,6 +94,12 @@ Response Example:
 
 Displays parameters of the DAX.
 
+    C[D]<seq_number>|dax dump
+
+Example:
+
+    C47|dax dump
+
 See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
