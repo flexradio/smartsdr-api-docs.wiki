@@ -194,7 +194,7 @@ table below:
 | apf_level     | set apf level \<0-100\>                                                                                                          |
 | dax           | dax channel to be used by the specified slice receiver                                                                           |
 | diversity     | enable/disable diversity                                                                                                         |
-| mode          | demodulation mode (*See [SmartSDR Supported Modes](SmartSDR_Supported_Modes "wikilink") for a complete list of supported modes*) |
+| mode          | demodulation mode (*See [SmartSDR Supported Modes](SmartSDR_Supported_Modes "wikilink") for a complete list of supported modes*). Note that changing the mode may alter the associated meters for the slice object. |
 | nb            | noise blanking state (on or off)                                                                                                 |
 | nb_level      | noise blanking level: 0=OFF, range 0-100                                                                                         |
 | nr            | noise reduction state (on or off)                                                                                                |
