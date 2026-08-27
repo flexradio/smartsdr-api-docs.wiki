@@ -328,11 +328,14 @@ Response Example:
 
 Signal that the external device is now ready to receive RF. This is
 generally sent after the device received an interlock
-state=PTT_REQUESTED status message. Failure to send this message within
-the timeout period of the interlock (generally 500ms) will result in an
-error message indicating that the external device is preventing transmit
-from occurring. The error message will be displayed in SmartSDR to the
-user as a balloon message or sent to other clients using the [Message
+state=PTT_REQUESTED status message. If the device has not sent ready
+within 500 ms of the PTT, the radio sends a warning message
+(0x31000003, "Interlock is preventing transmission") naming the
+interlock that is holding off transmit. The radio stays in
+PTT_REQUESTED and will still transmit if the device becomes ready
+later; the warning is sent at most once per PTT. The message will be
+displayed in SmartSDR to the user as a balloon message or sent to
+other clients using the [Message
 Format](SmartSDR-TCPIP-API#Message_Format "wikilink") in the TCP/IP
 command stream.
 
