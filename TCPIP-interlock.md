@@ -288,42 +288,6 @@ Response Example:
 
     R21|0|1
 
-### INTERLOCK list
-
-List the ethernet interlocks currently registered on the radio. The
-response is a JSON array with one object per interlock, or an empty
-array if none exist.
-
-    C[D]<seq_number>|interlock list
-
-Example:
-
-    C22|interlock list
-
-| JSON Key      | Meaning                                                                     |
-|---------------|:-----------------------------------------------------------------------------|
-| id            | The interlock ID assigned at create                                         |
-| name          | The model name supplied at create                                           |
-| serial        | The serial number supplied at create                                        |
-| type          | AMP or ANT                                                                  |
-| ready         | READY or NOT READY                                                          |
-| client_handle | The handle of the client that created the interlock                         |
-| enabled       | DISABLED when the interlock is disabled, empty when it is enabled           |
-| antennas      | The antenna ports this interlock is inline for                              |
-
-See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
-for details on the format of the response messages from the radio
-
-| Hex Response | Message      | Debug Output / Meaning  |
-|--------------|--------------|--------------------------|
-| 00000000     | <json_array> | OK, list of interlocks  |
-
-Responses
-
-Response Example:
-
-    R22|0|[{"id": 1, "name": "KZX-2500", "serial": "1234-5678", "type": "AMP", "ready": "NOT READY", "client_handle": "0x4A5B6C7D", "enabled": "ENABLED", "antennas": ["ANT1"]}]
-
 ### INTERLOCK ready/not_ready
 
 Signal that the external device is now ready to receive RF. This is
