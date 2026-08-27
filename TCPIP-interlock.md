@@ -241,22 +241,28 @@ state.
 ### INTERLOCK create
 
 Create a dynamic ethernet interlock that will be used by an external
-device. Once the interlock is created, it is assumed to be enabled and
-the radio will immediately be NOT READY as a result. The radio will only
-go into the READY state after a PTT and after the device sends an
-'interlock ready' command. The interlock will always be cleared back to
-NOT READY after each PTT release
+device. Once the interlock is created it is enabled, and an AMP
+interlock starts in the NOT READY state, so the radio will not send RF
+until the device sends an 'interlock ready' command. AMP interlocks are
+cleared back to NOT READY by the radio at the end of every
+transmission, on a transmit fault and on a PTT timeout, so the device
+must send 'interlock ready' once per PTT. ANT interlocks are never
+cleared by the radio -- the external device owns the state and it
+persists until the device changes it.
 
-    C[D]<seq_number>|interlock create type=<interlock_type> model=<device_model> serial=<device_serial> valid_antennas=<comma_separated_antenna_list>
+
+
+    C[D]<seq_number>|interlock create type=<interlock_type> name=<device_model> serial=<device_serial> valid_antennas=<comma_separated_antenna_list>
 
     <interlock_type>  = the type of device requesting the interlock (see table)
     <device_model>  = the model number of the device requesting the interlock
     <device_serial>  = the serial number of the device requesting the interlock
-    <comma_separated_antenna_list> = Antennas that this interlock should apply to (for amps something like valid_antennas=ANT1,ANT2)
+    <comma_separated_antenna_list> = Antennas that this interlock applies to (for amps something like valid_antennas=ANT1,ANT2).
+                                     If omitted, the interlock applies to every transmit antenna on the radio.
 
 Example:
 
-    C21|interlock create type=AMP model=KZX-2500 serial=1234-5678 valid_antennas=ANT1
+    C21|interlock create type=AMP name=KZX-2500 serial=1234-5678 valid_antennas=ANT1
 
 The table below shows the currently supported type parameters to the
 create command:
@@ -269,18 +275,54 @@ create command:
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
 
-| Hex Response | Message        | Debug Output / Meaning                                                     |
-|--------------|----------------|----------------------------------------------------------------------------|
-| 00000000     | <interlock_id> | OK, <interlock_id> is the id to use in future communications (hexadecimal) |
-| 50000016     |                | Malformed command                                                          |
-| 5000002C     |                | Incorrect number of parameters                                             |
-| E2000000     |                | Internal software error on create                                          |
+| Hex Response | Message        | Debug Output / Meaning                                       |
+|--------------|----------------|--------------------------------------------------------------|
+| 00000000     | <interlock_id> | OK, <interlock_id> is the id to use in future communications |
+| 50000016     |                | Malformed command                                            |
+| 5000002C     |                | Incorrect number of parameters                               |
+| E2000000     |                | Internal software error on create                            |
 
 Responses
 
 Response Example:
 
-    R21|0|000000F4
+    R21|0|1
+
+### INTERLOCK list
+
+List the ethernet interlocks currently registered on the radio. The
+response is a JSON array with one object per interlock, or an empty
+array if none exist.
+
+    C[D]<seq_number>|interlock list
+
+Example:
+
+    C22|interlock list
+
+| JSON Key      | Meaning                                                                     |
+|---------------|:-----------------------------------------------------------------------------|
+| id            | The interlock ID assigned at create                                         |
+| name          | The model name supplied at create                                           |
+| serial        | The serial number supplied at create                                        |
+| type          | AMP or ANT                                                                  |
+| ready         | READY or NOT READY                                                          |
+| client_handle | The handle of the client that created the interlock                         |
+| enabled       | DISABLED when the interlock is disabled, empty when it is enabled           |
+| antennas      | The antenna ports this interlock is inline for                              |
+
+See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
+for details on the format of the response messages from the radio
+
+| Hex Response | Message      | Debug Output / Meaning  |
+|--------------|--------------|--------------------------|
+| 00000000     | <json_array> | OK, list of interlocks  |
+
+Responses
+
+Response Example:
+
+    R22|0|[{"id": 1, "name": "KZX-2500", "serial": "1234-5678", "type": "AMP", "ready": "NOT READY", "client_handle": "0x4A5B6C7D", "enabled": "ENABLED", "antennas": ["ANT1"]}]
 
 ### INTERLOCK ready/not_ready
 
@@ -301,8 +343,8 @@ command stream.
 
 Example:
 
-    C24|interlock ready 000000F4
-    C24|interlock not_ready 000000F4
+    C24|interlock ready 1
+    C24|interlock not_ready 1
 
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
@@ -312,6 +354,7 @@ for details on the format of the response messages from the radio
 | 00000000     |         | OK interlock is now ready      |
 | 50000016     |         | Malformed command              |
 | 5000002C     |         | Incorrect number of parameters |
+| 5000008D     |         | Invalid interlock ID           |
 
 Responses
 
@@ -332,7 +375,7 @@ amplifier is placed into bypass
 
 Example:
 
-    C25|interlock disable 000000F4
+    C25|interlock disable 1
 
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
@@ -342,6 +385,7 @@ for details on the format of the response messages from the radio
 | 00000000     |         | OK interlock is now disabled   |
 | 50000016     |         | Malformed command              |
 | 5000002C     |         | Incorrect number of parameters |
+| 5000008D     |         | Invalid interlock ID           |
 
 Responses
 
@@ -361,7 +405,7 @@ would be placing an amplifier back online from a bypass state.
 
 Example:
 
-    C29|interlock enable 000000F4
+    C29|interlock enable 1
 
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
@@ -371,6 +415,7 @@ for details on the format of the response messages from the radio
 | 00000000     |         | OK interlock is now enabled    |
 | 50000016     |         | Malformed command              |
 | 5000002C     |         | Incorrect number of parameters |
+| 5000008D     |         | Invalid interlock ID           |
 
 Responses
 
@@ -392,7 +437,7 @@ accepted
 
 Example:
 
-    C30|interlock remove 000000F4
+    C30|interlock remove 1
 
 See [Response Format](SmartSDR-TCPIP-API#Response_Format "wikilink")
 for details on the format of the response messages from the radio
@@ -402,6 +447,7 @@ for details on the format of the response messages from the radio
 | 00000000     |         | OK interlock is now removed    |
 | 50000016     |         | Malformed command              |
 | 5000002C     |         | Incorrect number of parameters |
+| 5000008D     |         | Invalid interlock ID           |
 
 Responses
 
