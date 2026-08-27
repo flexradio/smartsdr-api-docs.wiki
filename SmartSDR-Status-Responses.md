@@ -82,12 +82,14 @@ and the transmitter are sent to the client to assist in displaying the
 status and helping the operator troubleshoot the interlock status. Here
 is the format for a interlock update:
 
-    S0|interlock state=<state> [reason=<reason>] [source=<source>] [timeout=<timeout_ms>]
-                [acc_txreq_enable=<T|F>] [rca_txreq_enable=<T|F>] [acc_txreq_polarity=<T|F>] [rca_txreq_polarity=<T|F>]
+    S0|interlock tx_client_handle=<handle> state=<state> [reason=<reason>] [source=<source>] tx_allowed=<0|1> amplifier=<handle_list> [timeout=<timeout_ms>] [acc_txreq_enable=<T|F>] [rca_txreq_enable=<T|F>] [acc_txreq_polarity=<T|F>] [rca_txreq_polarity=<T|F>]
 
+    <handle>        = the client handle of the client currently assigned the transmitter
     <state>         = the current interlock state. Always shown
     <reason>        = if the radio is unable to transmit, a reason why it cannot.  Only shown when there is an interlock problem
     <source>        = if the radio is transmitting, the source of the PTT.  Only shown when the radio is transmitting
+    <tx_allowed>    = 1 when the radio would allow a transmission now, 0 when it would not
+    <handle_list>   = comma separated client handles of the ethernet AMP interlocks that are enabled, ready and inline for the current transmit antenna.  Empty when there are none
     <T|F>           = 'T' for TRUE or 'F' for FALSE when used with enables.  For TXREQ line polarity, 'T' indicates that it is OK to transmit when this line is +V and 'F' when 0 V.
 
 | Interlock State | Meaning                                                                                                              |
@@ -119,6 +121,8 @@ state transitions
 | BAD_MODE          | The transmit antenna, receive antenna and SCU combination is invalid for transmit                            |
 | TOO_FAR           | While using the PA, the transmitter was tuned outside of the current PA filter range                         |
 | PA_RANGE          | The PA cannot transmit on this frequency                                                                     |
+| AMP:<name>        | The ethernet interlock for amplifier <name> has not reported ready                                           |
+| ANT:<name>        | The ethernet interlock for antenna controller <name> has not reported ready                                  |
 
 Example slice status response:
 
