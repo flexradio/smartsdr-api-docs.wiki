@@ -220,21 +220,21 @@ general sequence for Ethernet interlocks are as follows:
 
 Example interaction between client and radio:
 
-`(1) C2|interlock create type=amp name=KZX-2500 serial=111-2500-111 valid_antennas=ANT1,ANT2`
-`(2) R2|0|1`
-`(3) S0|interlock state=PTT_REQUESTED reason=AMP:KZX-2500 source=MIC tx_allowed=1`
-`(4) **C2|interlock`` ``ready`` ``1`**
-`(5) R2|0|`
-`(6) S0|interlock state=TRANSMITTING source=MIC tx_allowed=1`
-`(7) S0|interlock state=READY reason=AMP:KZX-2500 tx_allowed=1`
+    (1) C2|interlock create type=amp name=KZX-2500 serial=111-2500-111 valid_antennas=ANT1,ANT2
+    (2) R2|0|1
+    (3) S0|interlock state=PTT_REQUESTED reason=AMP:KZX-2500 source=MIC tx_allowed=1
+    (4) C3|interlock ready 1
+    (5) R3|0
+    (6) S0|interlock state=TRANSMITTING source=MIC tx_allowed=1
+    (7) S0|interlock state=READY reason=AMP:KZX-2500 tx_allowed=1
 
-In this example, the device registers an interlock for itself (2) and
+In this example, the device registers an interlock for itself (1) and
 the radio responds with the interlock number (2) which is \#1. The user
 then presses the PTT causing status (3) to be emitted. The device
 recognizes that transmit is in progress and readies itself for transmit
 and then sends a ready to the radio (4). The radio responds that it
 received the ready (5) and switches to transmitting (6). The radio is
-now emitting power. The used then releases the PTT and the radio
+now emitting power. The user then releases the PTT and the radio
 switches back to a ready state (7), but the device is in a not ready
 state.
 
