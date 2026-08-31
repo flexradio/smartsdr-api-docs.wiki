@@ -220,10 +220,10 @@ general sequence for Ethernet interlocks are as follows:
 
 Example interaction between client and radio:
 
-`(1) '''C2|interlock create type=amp name=KZX-2500 serial=111-2500-111 valid_antennas=ANT1,ANT2'`
+`(1) C2|interlock create type=amp name=KZX-2500 serial=111-2500-111 valid_antennas=ANT1,ANT2`
 `(2) R2|0|1`
 `(3) S0|interlock state=PTT_REQUESTED reason=AMP:KZX-2500 source=MIC tx_allowed=1`
-`(4) `**`C2|interlock`` ``ready`` ``1`**
+`(4) **C2|interlock`` ``ready`` ``1`**
 `(5) R2|0|`
 `(6) S0|interlock state=TRANSMITTING source=MIC tx_allowed=1`
 `(7) S0|interlock state=READY reason=AMP:KZX-2500 tx_allowed=1`
