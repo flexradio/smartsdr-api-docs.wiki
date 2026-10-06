@@ -173,6 +173,31 @@ Response Example:
 
     R21|0|
 
+### SUB DVK
+
+Subscribe to Digital Voice Keyer (DVK) status: the DVK operating state
+and every recording slot. See [dvk](TCPIP-dvk#sub-dvk "wikilink") for
+the status format. (v4.0 and later)
+
+    C[D]<seq_number>|sub dvk all
+
+Example:
+
+    C21|sub dvk all
+
+See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
+for details on the format of the response messages from the radio
+
+| Hex Response | Message | Debug Output / Meaning     |
+|--------------|---------|----------------------------|
+| 00000000     |         | OK subscription registered |
+
+Responses
+
+Response Example:
+
+    R21|0|
+
 ### SUB FOUNDATION
 
 Subscribe to data from all or a specific foundation receiver. When any

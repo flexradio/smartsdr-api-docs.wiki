@@ -155,6 +155,8 @@ Messages](SmartSDR-Messages "wikilink")
     of panadapter displays
 -   [display panf](TCPIP-display-panf "wikilink") → creation and
     control of panafall displays
+-   [dvk](TCPIP-dvk "wikilink") → record, preview, play back and manage
+    Digital Voice Keyer (DVK) recordings
 -   [eq](TCPIP-eq "wikilink") → adjust RX or TX equalizer
 -   [file](TCPIP-file "wikilink") → file upload interface for updating
     the radio, importing settings and loading waveforms

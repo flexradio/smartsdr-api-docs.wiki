@@ -127,3 +127,26 @@ state transitions
 Example slice status response:
 
     S0|interlock state=TRANSMITTING source=RCA
+
+## DVK Status
+
+Digital Voice Keyer (DVK) status is sent to clients that have
+subscribed with `sub dvk all`. One form reports the DVK operating
+state, and three report changes to individual recording slots:
+
+    S<handle>|dvk status=<state> [id=<id>] enabled=<0|1>
+    S<handle>|dvk added id=<id> name="<name>" duration=<duration_ms>
+    S<handle>|dvk deleted id=<id>
+    S<handle>|dvk id=<id> name="<name>" duration=<duration_ms>
+
+    <state>        = idle, recording, preview or playback
+    <id>           = the recording slot ID (1-12). On the status line, present only when the state is not idle
+    <name>         = the slot name, always enclosed in double quotes and possibly containing spaces
+    <duration_ms>  = the length of the slot's audio in milliseconds; 0 when the slot is empty
+
+Example DVK status response:
+
+    S5A3C2B1F|dvk status=playback id=3 enabled=1
+
+See [dvk](TCPIP-dvk#dvk-status "wikilink") for when each form is sent
+and how to parse it.
