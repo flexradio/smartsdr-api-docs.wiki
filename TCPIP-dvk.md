@@ -26,7 +26,7 @@ holds no audio.
 | Slots            | 12, IDs 1-12                                                                                                 |
 | Recording length | 10 seconds. Recording stops automatically and the audio is saved when the limit is reached                   |
 | Name length      | 63 bytes, measured before the radio strips the quotes, so a quoted name may be at most 61 characters         |
-| Name characters  | Do not use the double quote (`"`) or the pipe (`|`). Runs of spaces inside a quoted name collapse to one space |
+| Name characters  | Do not use the double quote (`"`) or the pipe (`\|`). Runs of spaces inside a quoted name collapse to one space |
 | Duration units   | Milliseconds                                                                                                 |
 
 Always pass an ID from 1 to 12. Not every command checks that the slot
