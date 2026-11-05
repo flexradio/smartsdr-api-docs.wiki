@@ -4,31 +4,65 @@ Create a slice receiver. *See [SmartSDR Supported
 Modes](SmartSDR-Supported-Modes "wikilink") for a complete list of
 supported modes*
 
-    C[D]<seq_number>|slice create [freq=<MHz>][pan=<streamID>][ant=<antenna_port>][mode=<mode>][clone_slice=<source_slice>]
+    C[D]<seq_number>|slice create [freq=<MHz>] [pan=<streamID>] [ant=<rx_antenna_port>] [txant=<tx_antenna_port>] [mode=<mode>] [clone_slice=<source_slice>]
 
-    <MHz>          = frequency in MHz, up to 15 significant digits
-    <streamID>     = stream identification
-    <antenna_port> = antenna designator: ANT1, ANT2, RXA, RXB, or XVTR
-    <mode>         = alphanumeric mode designator: usb, lsb, cw, am ...
-    <source_slice> = slice to be cloned
+    <MHz>             = frequency in MHz, up to 15 significant digits
+    <streamID>        = stream ID of the panadapter to place the slice on
+    <rx_antenna_port> = RX antenna designator: ANT1, ANT2, RXA, RXB, or XVTR
+    <tx_antenna_port> = TX antenna designator: ANT1, ANT2, or XVTR
+    <mode>            = alphanumeric mode designator: usb, lsb, cw, am ...
+    <source_slice>    = slice to be cloned
 
 Example:
 
-    C21|slice create freq=10.0 ant=ANT1 mode=usb
+    C21|slice create pan=0x40000000 freq=7.074 mode=digu txant=ANT2
+
+**Antenna arguments**
+
+- The RX antenna argument on `slice create` is `ant=`, even though the
+  slice status and `slice set` call the same setting `rxant`.
+  `slice create` does not accept `rxant=`. Like any unrecognized
+  argument, it is silently ignored.
+- When `pan=` is given, the slice always uses that panadapter's RX
+  antenna and `ant=` has no effect. To use a different RX antenna,
+  change the panadapter's antenna, or send `slice set <slice_rx>
+  rxant=<antenna_port>` after the create. Either way, every slice on
+  that panadapter moves with it.
+- When `pan=` is omitted, `ant=` selects the closest panadapter already
+  on that antenna. If none matches, the radio opens a new panadapter on
+  that antenna. If no receiver is free for a new panadapter, it switches
+  an existing panadapter to that antenna, which moves every slice on
+  that panadapter.
+- `txant=` sets the slice's TX antenna in the same command. Panadapters
+  have no TX antenna, so a slice created without `txant=` does not
+  follow its RX antenna. It uses the TX antenna remembered by band
+  persistence for that band, or ANT1 for a new slice.
+- `txant=` is applied after the slice is created, so the response
+  reports only the create. If the TX antenna can't be applied (for
+  example `txant=RXA`, which can't transmit), the slice is still created
+  and the response is still success. Check `txant` in the slice status
+  to confirm it.
+
+With band persistence enabled (the default), the radio may restore a
+remembered slice for the band instead of using everything passed here.
+Check the slice status rather than assuming the requested values took
+effect.
 
 See [Response Format](SmartSDR-TCPIP-API#Response-Format "wikilink")
 for details on the format of the response messages from the radio
 
 | Hex Response | Message    | Debug Output / Meaning                                      |
 |--------------|------------|-------------------------------------------------------------|
-| 00000000     | <slice_rx> | OK Slice receiver <num> created on <freq>MHz on port <port> |
+| 00000000     | <slice_rx> | Slice receiver created                                      |
 | 50000001     |            | Unable to get foundation receiver assignment                |
-| 50000003     |            | License check failed, cannot create slice receiver          |
+| 50000003     |            | All slice receivers are in use                              |
 | 50000004     |            | Slice parameter error                                       |
 | 50000005     |            | The number or type of parameters supplied is incorrect      |
 | 50000016     |            | Malformed Command                                           |
+| 5000002A     |            | Unknown antenna port in `ant=` or `txant=`                  |
 | 5000002C     |            | Incorrect number of parameters                              |
 | 50000032     |            | Bad Mode                                                    |
+| 50000059     |            | Invalid panadapter stream ID in `pan=`                      |
 
 Responses
 
@@ -38,7 +72,7 @@ Responses
 
 Response Example:
 
-    R21|0|2|OK Slice receiver 2 created on 10.000 MHz on port ANT1
+    R21|0|2
 
 ### GET_ERROR
 
@@ -199,6 +233,7 @@ table below:
 | nb_level      | noise blanking level: 0=OFF, range 0-100                                                                                         |
 | nr            | noise reduction state (on or off)                                                                                                |
 | nr_level      | noise reduction level: 0=OFF, range 0-100                                                                                        |
+| rxant         | specify the rx antenna port ex: ANT2. Changes the antenna of the slice's panadapter, so every slice on it moves too               |
 | tnf           | enable/disable tnf \<T\|F\>                                                                                                      |
 | tx            | enable (tx=1) or disable (tx=0) transmission via the specified slice                                                             |
 | txant         | specify the tx antenna port ex: ANT1                                                                                             |
