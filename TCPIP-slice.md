@@ -303,7 +303,6 @@ process; in other modes they return 50000061.
 | play | 0\|1 | Starts (1) or stops (0) playback of the quick recording; 50000071 if nothing is recorded |
 | record | 0\|1 | Starts (1) or stops (0) quick-recording the slice audio |
 | repeater_offset_dir | simplex\|up\|down | Repeater offset direction (FM modes) |
-| rfgain | model dependent | Receiver RF gain in dB. Valid steps depend on the model, e.g. -10, 0, 10, 20, 30, 40 on the FLEX-6700. Applies to the whole receiver, so every slice on it changes. |
 | rit_freq | -99999 to 99999 | RIT offset, Hz |
 | rit_on | 0\|1 | Turns RIT on or off |
 | rnnoise | 0\|1 | Turns RNNoise noise reduction on or off. FLEX-8000 series and Aurora only; requires the noise reduction license feature. |
